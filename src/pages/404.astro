@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="页面未找到" description="您访问的页面不存在或已经移动。">
+  <section class="notfound" aria-labelledby="nf-title">
+    <div class="notfound__seeds" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="container notfound__inner">
+      <p class="eyebrow">404 · Page Not Found</p>
+      <p class="notfound__code latin" aria-hidden="true">404</p>
+      <h1 class="notfound__title" id="nf-title">这页好像走丢了。</h1>
+      <p class="notfound__text">
+        您访问的页面不存在或已经移动。不如从首页重新出发，或者看看我们的商标与版权服务。
+      </p>
+      <div class="notfound__actions">
+        <a href="/" class="btn btn--primary">返回首页 <Icon name="arrow-up-right" size={18} /></a>
+        <a href="/services/" class="btn btn--ghost">查看服务内容 <Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    position: relative;
+    display: flex;
+    min-height: 68vh;
+    align-items: center;
+    overflow: hidden;
+    padding-block: clamp(60px, 9vw, 120px);
+  }
+
+  .notfound__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .notfound__code {
+    margin-top: 12px;
+    color: var(--red);
+    font-family: var(--latin);
+    font-size: clamp(6.4rem, 17vw, 12.5rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    opacity: 0.16;
+  }
+
+  .notfound__title {
+    margin-top: -0.35em;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.015em;
+  }
+
+  .notfound__text {
+    max-width: 30em;
+    margin-top: 20px;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.95;
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .notfound__seeds {
+    position: absolute;
+    top: 50%;
+    right: max(-70px, calc((100vw - 1380px) / 2));
+    display: grid;
+    width: clamp(260px, 34vw, 480px);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgba(174, 40, 51, 0.14);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .notfound__seeds::before {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    border: 1px dashed rgba(174, 40, 51, 0.24);
+    border-radius: 50%;
+  }
+
+  .notfound__seeds span {
+    position: absolute;
+    width: clamp(22px, 3.4vw, 42px);
+    aspect-ratio: 0.82;
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    background: linear-gradient(140deg, #e96d63 0%, #b52638 55%, #7c1427 100%);
+    box-shadow: 0 10px 18px -12px rgba(100, 18, 29, 0.55);
+    opacity: 0.82;
+  }
+
+  .notfound__seeds span:nth-child(1) { top: 20%; left: 30%; transform: rotate(-18deg); }
+  .notfound__seeds span:nth-child(2) { top: 18%; right: 28%; transform: rotate(16deg); width: 30px; }
+  .notfound__seeds span:nth-child(3) { top: 43%; left: 22%; transform: rotate(-6deg); }
+  .notfound__seeds span:nth-child(4) { top: 43%; left: 46%; transform: rotate(8deg); width: 48px; }
+  .notfound__seeds span:nth-child(5) { top: 43%; right: 20%; transform: rotate(-10deg); }
+  .notfound__seeds span:nth-child(6) { bottom: 16%; left: 34%; transform: rotate(22deg); }
+  .notfound__seeds span:nth-child(7) { bottom: 18%; right: 31%; transform: rotate(-14deg); width: 28px; }
+
+  @media (max-width: 760px) {
+    .notfound__seeds {
+      right: -120px;
+      opacity: 0.5;
+    }
+  }
+</style>

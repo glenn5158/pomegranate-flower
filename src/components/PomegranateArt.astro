@@ -1,0 +1,279 @@
+---
+/**
+ * 首页主视觉：原创 SVG 石榴剖面。
+ * 六瓣果室 × 十九粒果籽 = 一百一十四粒籽，全部由代码确定性生成，无外部图片依赖。
+ */
+type Row = { r: number; count: number; spread: number; s: number };
+
+const rows: Row[] = [
+  { r: 71, count: 2, spread: 6.4, s: 0.84 },
+  { r: 98, count: 3, spread: 15, s: 0.9 },
+  { r: 126, count: 4, spread: 18, s: 0.96 },
+  { r: 153, count: 5, spread: 18.2, s: 1.0 },
+  { r: 179, count: 5, spread: 18.6, s: 1.0 },
+];
+
+const palette = [
+  'ruby',
+  'ruby',
+  'coral',
+  'wine',
+  'ruby',
+  'wine',
+  'coral',
+  'ruby',
+  'ruby',
+  'amber',
+  'wine',
+  'coral',
+  'ruby',
+  'ruby',
+  'wine',
+  'coral',
+  'ruby',
+  'wine',
+  'coral',
+];
+
+/** 稳定的伪随机数：同一个下标永远得到同一个值，保证每次构建画面一致。 */
+const noise = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+type Seed = {
+  x: number;
+  y: number;
+  rotate: number;
+  grad: string;
+  s: number;
+};
+
+const seeds: Seed[] = [];
+let index = 0;
+
+for (let chamber = 0; chamber < 6; chamber++) {
+  const centerAngle = chamber * 60 - 90;
+  for (const row of rows) {
+    for (let k = 0; k < row.count; k++) {
+      const t = row.count === 1 ? 0 : (k / (row.count - 1)) * 2 - 1;
+      const angle = centerAngle + t * row.spread + (noise(index) - 0.5) * 1.1;
+      const radius = row.r + (noise(index + 200) - 0.5) * 2.2;
+      const theta = (angle * Math.PI) / 180;
+      seeds.push({
+        x: +(320 + Math.cos(theta) * radius).toFixed(2),
+        y: +(330 + Math.sin(theta) * radius).toFixed(2),
+        rotate: +(angle - 90 + (noise(index + 400) - 0.5) * 12).toFixed(2),
+        grad: `url(#art-seed-${palette[(index + chamber * 3) % palette.length]})`,
+        s: +(row.s + (noise(index + 600) - 0.5) * 0.045).toFixed(3),
+      });
+      index++;
+    }
+  }
+}
+
+const seedPalettes = [
+  { id: 'ruby', stops: ['#FF8E7C', '#E5524C', '#B4243A', '#7C1427'] },
+  { id: 'coral', stops: ['#FFB08E', '#F0785E', '#CB403D', '#8C1E2B'] },
+  { id: 'wine', stops: ['#EA6C71', '#BE354A', '#8B1E35', '#5D0F22'] },
+  { id: 'amber', stops: ['#FFD3A0', '#F39E66', '#CF5D46', '#962A38'] },
+];
+---
+
+<svg
+  class="art"
+  viewBox="0 0 640 640"
+  role="img"
+  aria-labelledby="art-title art-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="art-title">石榴剖面插画</title>
+  <desc id="art-desc">
+    一枚切开的红石榴，六间果室中整齐排列着一百一十四粒朱红果籽，象征被认真守护的商标与版权成果。
+  </desc>
+
+  <defs>
+    <radialGradient id="art-rind" cx="38%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#D9524C"></stop>
+      <stop offset="42%" stop-color="#AE2836"></stop>
+      <stop offset="100%" stop-color="#711522"></stop>
+    </radialGradient>
+    <radialGradient id="art-crown" cx="46%" cy="72%" r="82%">
+      <stop offset="0%" stop-color="#B7303A"></stop>
+      <stop offset="100%" stop-color="#6B1220"></stop>
+    </radialGradient>
+    <radialGradient id="art-pith" cx="42%" cy="34%" r="82%">
+      <stop offset="0%" stop-color="#FFF6E6"></stop>
+      <stop offset="55%" stop-color="#F6DFC3"></stop>
+      <stop offset="100%" stop-color="#E8C39E"></stop>
+    </radialGradient>
+    <radialGradient id="art-pith-core" cx="40%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#FFF9EE"></stop>
+      <stop offset="100%" stop-color="#F0D2B0"></stop>
+    </radialGradient>
+    {seedPalettes.map((p) => (
+      <radialGradient id={`art-seed-${p.id}`} cx="34%" cy="28%" r="82%">
+        {p.stops.map((color, i) => (
+          <stop offset={`${[0, 36, 74, 100][i]}%`} stop-color={color}></stop>
+        ))}
+      </radialGradient>
+    ))}
+    <filter id="art-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#5A1A14" flood-opacity="0.24"></feDropShadow>
+    </filter>
+    <path
+      id="art-ring-path"
+      d="M 320 330 m -274 0 a 274 274 0 1 1 548 0 a 274 274 0 1 1 -548 0"
+      fill="none"
+    ></path>
+    <path
+      id="art-seed-shape"
+      d="M0 -16 C7.4 -16 12.2 -9.4 12 -2 C11.8 6.6 6 15.6 0 18 C-6 15.6 -11.8 6.6 -12 -2 C-12.2 -9.4 -7.4 -16 0 -16 Z"
+    ></path>
+  </defs>
+
+  <!-- 环绕的英文环形字 -->
+  <g class="art__ring">
+    <text class="art__ring-text">
+      <textPath href="#art-ring-path" startOffset="0" textLength="1716" lengthAdjust="spacing">
+        SHIJIAZHUANG · POMEGRANATE FLOWER · INTELLECTUAL PROPERTY · TRADEMARK &amp; COPYRIGHT ·
+      </textPath>
+    </text>
+  </g>
+
+  <!-- 刻度圈 -->
+  <g class="art__ticks">
+    {Array.from({ length: 72 }).map((_, i) => {
+      const a = (i * 5 * Math.PI) / 180;
+      const inner = i % 6 === 0 ? 283 : 287;
+      return (
+        <line
+          x1={(320 + Math.cos(a) * inner).toFixed(1)}
+          y1={(330 + Math.sin(a) * inner).toFixed(1)}
+          x2={(320 + Math.cos(a) * 292).toFixed(1)}
+          y2={(330 + Math.sin(a) * 292).toFixed(1)}
+        ></line>
+      );
+    })}
+  </g>
+
+  <!-- 石榴主体 -->
+  <g transform="rotate(-6 320 330)">
+    <!-- 花萼冠 -->
+    <path
+      class="art__crown"
+      d="M236 148 C220 118 204 86 190 48 C230 60 264 80 286 102 C292 68 303 36 320 10 C337 36 348 68 354 102 C376 80 410 60 450 48 C436 86 420 118 404 148 Z"
+      fill="url(#art-crown)"
+    ></path>
+
+    <!-- 果皮与果肉 -->
+    <circle cx="320" cy="330" r="228" fill="url(#art-rind)" filter="url(#art-shadow)"></circle>
+    <circle cx="320" cy="330" r="221" fill="none" stroke="#F8C9A8" stroke-opacity="0.24" stroke-width="1.6"></circle>
+    <path
+      class="art__shine"
+      d="M139 262 A198 198 0 0 1 262 139"
+      fill="none"
+      stroke="#FFE2C9"
+      stroke-opacity="0.38"
+      stroke-width="5"
+      stroke-linecap="round"
+    ></path>
+    <circle cx="320" cy="330" r="214" fill="#F4D7B8"></circle>
+    <circle cx="320" cy="330" r="205" fill="url(#art-pith)"></circle>
+
+    <!-- 果籽 -->
+    <g class="art__seeds">
+      {seeds.map((seed) => (
+        <g transform={`translate(${seed.x} ${seed.y}) rotate(${seed.rotate}) scale(${seed.s})`}>
+          <use href="#art-seed-shape" fill={seed.grad} stroke="#64101E" stroke-opacity="0.32" stroke-width="1.3"></use>
+          <ellipse cx="-4" cy="-5.6" rx="2.5" ry="5.2" transform="rotate(-18 -4 -5.6)" fill="#FFF6EA" opacity="0.36"></ellipse>
+          <circle cx="-5.4" cy="-7.6" r="1.2" fill="#FFFFFF" opacity="0.62"></circle>
+        </g>
+      ))}
+    </g>
+
+    <!-- 果室隔膜 -->
+    <g class="art__membranes" stroke="#F8E3C8" stroke-width="9" stroke-linecap="round">
+      {Array.from({ length: 6 }).map((_, i) => {
+        const a = ((-60 + i * 60) * Math.PI) / 180;
+        return (
+          <line
+            x1={(320 + Math.cos(a) * 34).toFixed(1)}
+            y1={(330 + Math.sin(a) * 34).toFixed(1)}
+            x2={(320 + Math.cos(a) * 207).toFixed(1)}
+            y2={(330 + Math.sin(a) * 207).toFixed(1)}
+          ></line>
+        );
+      })}
+    </g>
+    <circle cx="320" cy="330" r="35" fill="url(#art-pith-core)" stroke="#E6BE95" stroke-width="1.2"></circle>
+    <g fill="#C79A54" opacity="0.75">
+      {Array.from({ length: 6 }).map((_, i) => {
+        const a = ((i * 60 - 90) * Math.PI) / 180;
+        return <circle cx={(320 + Math.cos(a) * 18).toFixed(1)} cy={(330 + Math.sin(a) * 18).toFixed(1)} r="2.4"></circle>;
+      })}
+      <circle cx="320" cy="330" r="3.2"></circle>
+    </g>
+  </g>
+
+  <!-- 点缀星芒 -->
+  <g class="art__sparkles" fill="#C2914D">
+    <path d="M84 132 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 Z" opacity="0.75"></path>
+    <path d="M566 464 l3 8.5 8.5 3 -8.5 3 -3 8.5 -3 -8.5 -8.5 -3 8.5 -3 Z" opacity="0.6"></path>
+    <circle cx="559" cy="118" r="3" opacity="0.55"></circle>
+    <circle cx="100" cy="505" r="2.4" opacity="0.5"></circle>
+  </g>
+</svg>
+
+<style>
+  .art {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .art__ring {
+    transform-origin: 320px 330px;
+    animation: art-spin 90s linear infinite;
+  }
+  .art__ring-text {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    fill: var(--ink);
+    fill-opacity: 0.42;
+  }
+  .art__ticks line {
+    stroke: var(--ink);
+    stroke-opacity: 0.2;
+    stroke-width: 1;
+  }
+  .art__sparkles {
+    animation: art-breathe 7s ease-in-out infinite;
+  }
+
+  @keyframes art-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes art-breathe {
+    0%,
+    100% {
+      opacity: 0.95;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(0.975);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .art__ring,
+    .art__sparkles {
+      animation: none;
+    }
+  }
+</style>

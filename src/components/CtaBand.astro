@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  line1?: string;
+  line2?: string;
+  lead?: string;
+}
+
+const {
+  line1 = '让品牌的第一步，',
+  line2 = '走得稳一点。',
+  lead = '聊聊你的商标或版权需求，我们先把情况梳理清楚，再一起决定下一步。',
+} = Astro.props;
+
+const rings = [
+  { radius: 82, count: 8, offset: 0, size: 8, opacity: 0.5 },
+  { radius: 122, count: 12, offset: 14, size: 11, opacity: 0.38 },
+  { radius: 164, count: 16, offset: 6, size: 14, opacity: 0.26 },
+  { radius: 208, count: 21, offset: 2, size: 17, opacity: 0.16 },
+];
+
+const dots = rings.flatMap((ring, ri) =>
+  Array.from({ length: ring.count }).map((_, i) => {
+    const angle = ((i * 360) / ring.count + ring.offset) * (Math.PI / 180);
+    return {
+      x: +(430 + Math.cos(angle) * ring.radius).toFixed(1),
+      y: +(310 + Math.sin(angle) * ring.radius).toFixed(1),
+      r: ring.size / 2 + ((i + ri) % 3) * 0.6,
+      opacity: ring.opacity + ((i * 7 + ri) % 4) * 0.035,
+    };
+  }),
+);
+---
+
+<section class="cta-band theme-red" aria-labelledby="cta-title">
+  <svg class="cta-band__art" viewBox="0 0 620 620" aria-hidden="true" focusable="false">
+    <g class="cta-band__rings" fill="none" stroke="currentColor">
+      <circle cx="430" cy="310" r="72"></circle>
+      <circle cx="430" cy="310" r="112" stroke-dasharray="3 9"></circle>
+      <circle cx="430" cy="310" r="154"></circle>
+      <circle cx="430" cy="310" r="202" stroke-dasharray="2 11"></circle>
+      <circle cx="430" cy="310" r="252"></circle>
+    </g>
+    <g class="cta-band__seeds" fill="currentColor">
+      {dots.map((dot) => <circle cx={dot.x} cy={dot.y} r={dot.r} opacity={dot.opacity}></circle>)}
+      <circle cx="430" cy="310" r="12" opacity="0.55"></circle>
+    </g>
+  </svg>
+
+  <div class="container cta-band__inner">
+    <div class="cta-band__copy" data-reveal>
+      <p class="eyebrow eyebrow--light">预约咨询 · Consultation</p>
+      <h2 class="cta-band__title" id="cta-title">
+        {line1}<br /><em>{line2}</em>
+      </h2>
+      <p class="cta-band__lead">{lead}</p>
+    </div>
+    <div class="cta-band__actions" data-reveal style="--reveal-delay: 120ms">
+      <div class="cta-band__buttons">
+        <a href="/contact/" class="btn btn--light">
+          预约咨询
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+        <a href="/services/" class="btn btn--outline-light">了解服务</a>
+      </div>
+      <p class="cta-band__note">
+        <span class="dot"></span>
+        先沟通需求，再确定方案与费用
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-block: clamp(76px, 9vw, 132px);
+  }
+
+  .cta-band__art {
+    position: absolute;
+    top: 50%;
+    right: max(-150px, calc((100vw - 1500px) / 2 - 60px));
+    z-index: -1;
+    width: clamp(420px, 50vw, 680px);
+    height: auto;
+    transform: translateY(-50%);
+    color: var(--cream);
+    pointer-events: none;
+  }
+
+  .cta-band__rings circle {
+    stroke-width: 1;
+    opacity: 0.2;
+  }
+
+  .cta-band__seeds {
+    color: var(--gold-soft);
+  }
+
+  .cta-band__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: end;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .cta-band__title {
+    margin-top: 20px;
+    font-family: var(--serif);
+    font-size: clamp(2.35rem, 5vw, 4.35rem);
+    font-weight: 900;
+    line-height: 1.26;
+    letter-spacing: 0.005em;
+    color: var(--cream);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .cta-band__title em {
+    font-style: normal;
+    color: var(--gold-soft);
+  }
+
+  .cta-band__lead {
+    max-width: 30em;
+    margin-top: 24px;
+    color: rgba(255, 247, 234, 0.78);
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.95;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding-bottom: 6px;
+  }
+
+  .cta-band__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cta-band__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(255, 247, 234, 0.66);
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+
+  .cta-band__note .dot {
+    color: var(--gold-soft);
+  }
+
+  @media (max-width: 900px) {
+    .cta-band__inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 34px;
+    }
+
+    .cta-band__art {
+      top: auto;
+      right: -170px;
+      bottom: -160px;
+      transform: none;
+      opacity: 0.8;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cta-band__title {
+      font-size: clamp(1.95rem, 8.6vw, 3rem);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cta-band__buttons {
+      width: 100%;
+    }
+
+    .cta-band__buttons .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

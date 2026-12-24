@@ -1,0 +1,756 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const navLinks = [
+  { href: '#trademark-registration', label: '商标注册申请' },
+  { href: '#trademark-maintenance', label: '商标维护' },
+  { href: '#trademark-disputes', label: '争议应对' },
+  { href: '#trademark-protection', label: '品牌保护' },
+  { href: '#copyright-works', label: '作品著作权登记' },
+  { href: '#copyright-software', label: '软件著作权登记' },
+  { href: '#copyright-more', label: '版权后续与保护' },
+];
+
+const trademarkServices = [
+  {
+    id: 'trademark-registration',
+    no: '01',
+    pill: '注册申请',
+    title: '商标检索与<br />注册申请',
+    desc: '把好入口关，尽可能降低“白忙一场”的概率。',
+    items: [
+      '商标近似检索与可注册性初评',
+      '商标图样与显著性问题初步建议',
+      '商品 / 服务类别与项目规划',
+      '申请材料整理、递交与进度跟踪',
+      '受理、补正等环节的跟进协助',
+    ],
+    suitable: '准备启用新品牌、推出新产品或服务，希望提前把核心名称、LOGO 保护起来的创业者与企业。',
+    tip: '检索存在信息滞后，申请结果由国家知识产权局依法审查决定。我们如实告知风险，不作“包过”承诺。',
+  },
+  {
+    id: 'trademark-maintenance',
+    no: '02',
+    pill: '维护管理',
+    title: '变更 · 续展<br />转让 · 许可',
+    desc: '商标获批只是开始，主体、期限和权利状态都需要规范管理。',
+    items: [
+      '注册人名称、地址等事项变更',
+      '注册商标续展与宽展期提醒',
+      '注册商标转让',
+      '商标使用许可备案',
+      '补发注册证、出具注册证明等事项',
+    ],
+    suitable: '公司更名、迁址或改制；商标即将到期；发生并购、许可合作，或注册证遗失等情形。',
+    tip: '注册商标有效期为十年。期满需要继续使用的，应在期满前十二个月内办理续展；未能办理的，还有六个月宽展期，但会产生额外费用，建议提前安排。',
+  },
+  {
+    id: 'trademark-disputes',
+    no: '03',
+    pill: '争议应对',
+    title: '驳回复审 · 异议答辩<br />无效宣告',
+    desc: '收到官方通知别慌，先判断还有哪些程序可以走。',
+    items: [
+      '驳回通知解读与复审可行性评估',
+      '驳回复审申请材料整理与提交',
+      '商标异议答辩',
+      '无效宣告申请的可行性评估与办理',
+      '结合连续三年不使用撤销等途径，综合评估障碍商标处理方案',
+    ],
+    suitable: '商标申请被驳回；自己的商标被他人提出异议；遇到疑似抢注或障碍商标，希望评估应对路径的企业与个人。',
+    tip: '对驳回决定不服的，可以自收到通知之日起十五日内申请复审。法定期限通常较短，收到官方文件后请尽快联系，逾期可能影响救济权利。',
+  },
+  {
+    id: 'trademark-protection',
+    no: '04',
+    pill: '品牌保护',
+    title: '商标监测与<br />品牌保护',
+    desc: '把防线前移，尽早发现可能造成混淆的近似商标。',
+    items: [
+      '定期商标公告监测（按约定范围）',
+      '近似商标线索初筛与风险提示',
+      '异议、无效宣告等应对路径建议',
+      '商标规范使用与证据留存提醒',
+    ],
+    suitable: '已有核心品牌、担心被搭便车或傍名牌，或已经遭遇近似商标困扰，希望建立长期监测与保护机制的企业。',
+    tip: '监测范围、频次与交付方式，会根据品牌布局和预算在委托合同中明确约定。',
+  },
+];
+
+const copyrightServices = [
+  {
+    id: 'copyright-works',
+    no: '01',
+    pill: '作品著作权登记',
+    title: '作品著作权登记',
+    desc: '为文字、美术、摄影、设计等原创作品，留下一份清晰的权利凭证。',
+    items: [
+      '文字、美术、摄影等作品登记咨询',
+      '音乐、视听、图形等作品登记咨询',
+      '作品类型判断与登记方案沟通',
+      '申请材料梳理、整理与递交',
+      '补正通知协助处理与进度跟进',
+    ],
+    suitable: '品牌 LOGO、包装设计、插画、宣传文案、摄影图片、短视频、课程、音乐等原创作品的创作者或权利受让方。',
+    tip: '作品著作权登记遵循自愿原则，登记证书可作为权利归属的初步证明。作品能否登记、如何分类，以中国版权保护中心或相关登记机构审核为准。',
+  },
+  {
+    id: 'copyright-software',
+    no: '02',
+    pill: '软件著作权登记',
+    title: '计算机软件<br />著作权登记',
+    desc: '为软件产品留下正式的权利记录，便于项目申报、交易合作与维权举证。',
+    items: [
+      '计算机软件著作权登记咨询与方案沟通',
+      '源代码、用户手册 / 设计说明书等材料整理',
+      '申请表信息梳理与材料递交',
+      '补正协助与办理进度跟进',
+    ],
+    suitable: '已完成或基本完成软件开发，需要办理软件著作权登记的企业、团队或开发者；常用于资质申报、项目验收、成果证明、融资与合作等场景。',
+    tip: '软件著作权登记通常需要提交源程序、文档等材料，并符合页数、格式等要求，具体以中国版权保护中心最新规定为准。',
+  },
+  {
+    id: 'copyright-more',
+    no: '03',
+    pill: '后续服务与保护',
+    title: '版权后续服务<br />与保护咨询',
+    desc: '从登记到使用，让版权管理跟得上创作与业务。',
+    items: [
+      '著作权登记事项变更、补充等咨询与办理',
+      '著作权转让、许可等后续事项咨询',
+      '侵权线索初步梳理与维权路径建议',
+      '作品使用、授权与证据留存提示',
+    ],
+    suitable: '已完成版权登记，后续发生权利转让、许可使用、信息变化，或发现疑似侵权行为，希望了解下一步如何处理的著作权人。',
+    tip: '版权登记变更、转让、许可等事项的办理方式与要求各有不同，具体以相关登记机构最新规定及双方委托合同为准。',
+  },
+];
+---
+
+<BaseLayout
+  title="商标与版权服务"
+  description="石家庄石榴花知识产权服务有限公司提供商标检索与注册申请、变更续展、转让许可、驳回复审、异议答辩、商标监测，以及作品著作权登记、计算机软件著作权登记等商标与版权服务。"
+>
+  <div class="services-page">
+    <PageHero
+      eyebrow="商标与版权 · Services"
+      title="为品牌护好商标，"
+      highlight="为创作守住版权。"
+      lead="以商标和版权为两大主业。商标服务覆盖申请、维护、争议与保护；版权服务覆盖作品与软件著作权的登记及后续管理。每一项服务，我们都先讲清楚规则和风险，再给出务实的办理建议。"
+      current="商标与版权服务"
+      glyph="权"
+    >
+      <div class="hero-pills" aria-label="两大业务板块">
+        <span class="pill pill--red"><span class="dot"></span>商标全周期服务</span>
+        <span class="pill pill--red"><span class="dot"></span>作品与软件著作权登记</span>
+        <span class="pill pill--ink">河北 · 石家庄</span>
+      </div>
+    </PageHero>
+
+    <nav class="service-nav" aria-label="服务目录">
+      <div class="container service-nav__inner">
+        <span class="service-nav__label">快速定位</span>
+        {
+          navLinks.map((link) => (
+            <a href={link.href} data-spy-link>{link.label}</a>
+          ))
+        }
+      </div>
+    </nav>
+
+    <!-- ================= 商标服务 ================= -->
+    <section id="trademark" class="practice practice--trademark" aria-labelledby="trademark-title">
+      <div class="container">
+        <div class="practice__head">
+          <div class="practice__title-row" data-reveal>
+            <span class="practice__index latin" aria-hidden="true">01</span>
+            <div>
+              <p class="eyebrow">商标服务 · Trademark</p>
+              <h2 class="section-title practice__title" id="trademark-title">
+                从一枚名字，<br />到一项<span class="red-em">品牌资产</span>。
+              </h2>
+            </div>
+          </div>
+          <p class="section-lead practice__lead" data-reveal style="--reveal-delay: 100ms">
+            商标注册不是终点。我们把申请前的评估、注册中的跟进、注册后的维护与保护连成一条线，让品牌的每一步都有准备。
+          </p>
+        </div>
+
+        <div class="service-list">
+          {
+            trademarkServices.map((service) => (
+              <article class="service-row" id={service.id} data-reveal>
+                <div class="service-row__aside">
+                  <span class="service-row__no latin" aria-hidden="true">{service.no}</span>
+                  <span class="pill pill--red">{service.pill}</span>
+                  <h3 class="service-row__title" set:html={service.title} />
+                  <p class="service-row__desc">{service.desc}</p>
+                </div>
+                <div class="service-row__main">
+                  <p class="service-row__eyebrow">我们提供</p>
+                  <ul class="check-list">
+                    {service.items.map((item) => (
+                      <li>
+                        <span class="check-list__icon"><Icon name="check" size={12} stroke={2.3} /></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="service-row__notes">
+                    <div class="note-box">
+                      <span class="note-box__label">适合这样的你</span>
+                      <p>{service.suitable}</p>
+                    </div>
+                    <div class="note-box note-box--tip">
+                      <span class="note-box__label">温馨提示</span>
+                      <p>{service.tip}</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 版权服务 ================= -->
+    <section id="copyright" class="practice practice--copyright" aria-labelledby="copyright-title">
+      <div class="container">
+        <div class="practice__head">
+          <div class="practice__title-row" data-reveal>
+            <span class="practice__index latin" aria-hidden="true">02</span>
+            <div>
+              <p class="eyebrow">版权服务 · Copyright</p>
+              <h2 class="section-title practice__title" id="copyright-title">
+                作品诞生的那一刻，<br /><span class="red-em">保护已经开始</span>。
+              </h2>
+            </div>
+          </div>
+          <div class="practice__lead" data-reveal style="--reveal-delay: 100ms">
+            <p class="section-lead">
+              著作权自作品创作完成之日起产生。版权登记不是取得权利的前提，却能在维权、授权、交易等场景中，提供一份清晰的权利归属初步证明。
+            </p>
+            <p class="practice__slogan">先确权，再授权；先留痕，再维权。</p>
+          </div>
+        </div>
+
+        <div class="service-list">
+          {
+            copyrightServices.map((service) => (
+              <article class="service-row" id={service.id} data-reveal>
+                <div class="service-row__aside">
+                  <span class="service-row__no latin" aria-hidden="true">{service.no}</span>
+                  <span class="pill pill--red">{service.pill}</span>
+                  <h3 class="service-row__title" set:html={service.title} />
+                  <p class="service-row__desc">{service.desc}</p>
+                </div>
+                <div class="service-row__main">
+                  <p class="service-row__eyebrow">我们提供</p>
+                  <ul class="check-list">
+                    {service.items.map((item) => (
+                      <li>
+                        <span class="check-list__icon"><Icon name="check" size={12} stroke={2.3} /></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="service-row__notes">
+                    <div class="note-box">
+                      <span class="note-box__label">适合这样的你</span>
+                      <p>{service.suitable}</p>
+                    </div>
+                    <div class="note-box note-box--tip">
+                      <span class="note-box__label">温馨提示</span>
+                      <p>{service.tip}</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="services-note" data-reveal>
+          <Icon name="shield" size={26} />
+          <div>
+            <strong>写在前面</strong>
+            <p>
+              以上服务内容为一般性介绍。实际办理范围、周期、费用与结果，受具体案情、材料情况及主管部门审查影响，以双方签署的委托合同为准。如您的情况较为特殊，欢迎先与我们沟通，再决定下一步。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand
+      line1="不确定从哪开始？"
+      line2="先把情况说清楚。"
+      lead="把您的商标名称、作品类型或收到的官方通知告诉我们，我们先帮您判断该办什么、怎么办。"
+    />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const links = Array.from(document.querySelectorAll('[data-spy-link]'));
+    if (!links.length) return;
+    const map = new Map(links.map((link) => [link.getAttribute('href').slice(1), link]));
+    const sections = Array.from(map.keys())
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    let current = '';
+
+    const update = () => {
+      const marker = window.innerHeight * 0.36;
+      let found = '';
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= marker && rect.bottom > marker) {
+          found = section.id;
+          break;
+        }
+      }
+      if (!found || found === current) return;
+      current = found;
+      links.forEach((link) => {
+        const active = link === map.get(found);
+        link.classList.toggle('is-current', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('hashchange', onScroll);
+    update();
+  })();
+</script>
+
+<style>
+  :global(html) {
+    scroll-padding-top: calc(var(--header-h) + 86px);
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  /* 吸顶服务目录 */
+  .service-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 90;
+    border-bottom: 1px solid var(--line);
+    background: rgba(252, 248, 241, 0.92);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+  }
+
+  .service-nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 8px clamp(16px, 2.2vw, 30px);
+    min-height: 58px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .service-nav__inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-nav__label {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    height: 18px;
+    padding-right: 16px;
+    border-right: 1px solid var(--line);
+    color: var(--ink-mute);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .service-nav a {
+    position: relative;
+    flex: none;
+    padding: 18px 0;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.035em;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: color 0.25s;
+  }
+
+  .service-nav a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 11px;
+    left: 0;
+    height: 1.5px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.32s var(--ease);
+  }
+
+  .service-nav a:hover,
+  .service-nav a.is-current {
+    color: var(--red-deep);
+  }
+
+  .service-nav a:hover::after,
+  .service-nav a.is-current::after {
+    transform: scaleX(1);
+  }
+
+  /* 业务板块 */
+  .practice {
+    position: relative;
+    padding-block: clamp(70px, 8.4vw, 118px);
+  }
+
+  .practice--copyright {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--paper-deep);
+    background-image: var(--noise);
+    background-size: 180px 180px;
+  }
+
+  .practice__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: end;
+    gap: clamp(28px, 5vw, 84px);
+    margin-bottom: clamp(36px, 4.4vw, 58px);
+  }
+
+  .practice__title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(12px, 1.8vw, 24px);
+  }
+
+  .practice__index {
+    flex: none;
+    padding-top: 6px;
+    color: var(--red);
+    font-size: clamp(2.4rem, 3.6vw, 3.4rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    opacity: 0.45;
+  }
+
+  .practice__title {
+    margin-top: 18px;
+  }
+
+  .practice__lead {
+    padding-bottom: 5px;
+  }
+
+  .practice__slogan {
+    display: inline-block;
+    margin-top: 22px;
+    padding-left: 14px;
+    border-left: 2px solid var(--red);
+    color: var(--red-deep);
+    font-family: var(--serif);
+    font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  /* 服务卡片 */
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 1.8vw, 22px);
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(26px, 4.4vw, 70px);
+    padding: clamp(24px, 3.3vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: clamp(22px, 2.2vw, 30px);
+    background: rgba(252, 248, 241, 0.76);
+    transition:
+      border-color 0.4s,
+      box-shadow 0.4s var(--ease),
+      background-color 0.4s;
+  }
+
+  .service-row:hover {
+    border-color: rgba(174, 40, 51, 0.2);
+    background: rgba(255, 252, 246, 0.94);
+    box-shadow: 0 30px 60px -50px rgba(36, 26, 23, 0.55);
+  }
+
+  .practice--copyright .service-row {
+    background: rgba(252, 248, 241, 0.8);
+  }
+
+  .service-row__aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 30px;
+  }
+
+  .service-row__no {
+    position: absolute;
+    top: -12px;
+    right: -4px;
+    color: var(--red);
+    font-size: clamp(3.6rem, 5.2vw, 5rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1;
+    opacity: 0.11;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .service-row__aside .pill {
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-row__title {
+    position: relative;
+    z-index: 1;
+    margin-top: 22px;
+    font-family: var(--serif);
+    font-size: clamp(1.66rem, 2.45vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .service-row__desc {
+    max-width: 23em;
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  .service-row__main {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .service-row__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: var(--red);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+  }
+
+  .service-row__eyebrow::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+  }
+
+  .check-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 28px;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .check-list__icon {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: rgba(174, 40, 51, 0.085);
+    color: var(--red);
+  }
+
+  .service-row__notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .note-box {
+    padding: 16px 18px 17px;
+    border-radius: 16px;
+    background: rgba(174, 40, 51, 0.05);
+  }
+
+  .note-box--tip {
+    background: rgba(176, 132, 66, 0.08);
+  }
+
+  .note-box__label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--red-deep);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.6;
+  }
+
+  .note-box--tip .note-box__label {
+    color: #7a5524;
+  }
+
+  .note-box p {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.85;
+  }
+
+  .services-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: clamp(24px, 3vw, 36px);
+    padding: clamp(22px, 2.6vw, 30px) clamp(22px, 2.8vw, 34px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(252, 248, 241, 0.62);
+  }
+
+  .services-note :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--red);
+  }
+
+  .services-note strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .services-note p {
+    max-width: 62em;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.92;
+  }
+
+  @media (max-width: 1080px) {
+    .service-row {
+      gap: 34px;
+    }
+
+    .service-row__aside {
+      padding-right: 10px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .practice__head {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 22px;
+    }
+
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .service-row__aside {
+      padding-right: 50px;
+    }
+
+    .service-row__desc {
+      max-width: 36em;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .service-nav__label {
+      display: none;
+    }
+
+    .service-row {
+      padding: 24px 20px 26px;
+      border-radius: 22px;
+    }
+
+    .service-row__aside {
+      padding-right: 30px;
+    }
+
+    .check-list,
+    .service-row__notes {
+      grid-template-columns: 1fr;
+    }
+
+    .check-list {
+      gap: 11px;
+    }
+
+    .practice__index {
+      display: none;
+    }
+
+    .services-note {
+      gap: 12px;
+      padding: 20px 18px;
+    }
+  }
+</style>

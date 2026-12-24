@@ -1,0 +1,91 @@
+---
+/**
+ * 品牌标志：剖开的石榴，果籽以留白呈现。
+ * 颜色随 currentColor 与 --logo-seed 变化，适配浅色 / 深色背景。
+ */
+interface Props {
+  inverse?: boolean;
+  class?: string;
+}
+const { inverse = false, class: className = '' } = Astro.props;
+---
+
+<span class:list={['brand', { 'brand--inverse': inverse }, className]}>
+  <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <path
+      class="brand__fruit"
+      d="M32 12.6c13.2 0 23 10.2 23 23.2 0 13-9.8 23-23 23s-23-10-23-23c0-13 9.8-23.2 23-23.2Z"
+    ></path>
+    <path
+      class="brand__crown"
+      d="M23.4 18.2C20.2 14.8 17 11 14.4 6.2c5 .9 9.2 2.9 12.4 5.5.2-4.2 1.5-8.2 3.7-11.7 1.5 4 2.2 7.8 2.1 11.4 3.1-2.5 7.4-4.4 12.8-5.2-2.8 4.8-5.9 8.5-9.4 12Z"
+    ></path>
+    <g class="brand__seeds">
+      <circle cx="25.2" cy="26.6" r="2.5"></circle>
+      <circle cx="32" cy="24.2" r="2.5"></circle>
+      <circle cx="38.8" cy="26.6" r="2.5"></circle>
+      <circle cx="21" cy="34.4" r="2.6"></circle>
+      <circle cx="32" cy="32.4" r="2.7"></circle>
+      <circle cx="43" cy="34.4" r="2.6"></circle>
+      <circle cx="24.6" cy="42.6" r="2.5"></circle>
+      <circle cx="32" cy="41.6" r="2.5"></circle>
+      <circle cx="39.4" cy="42.6" r="2.5"></circle>
+    </g>
+  </svg>
+  <span class="brand__text">
+    <span class="brand__name">石榴花知识产权</span>
+    <span class="brand__latin">POMEGRANATE FLOWER IP</span>
+  </span>
+</span>
+
+<style>
+  .brand {
+    --logo-seed: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .brand--inverse {
+    --logo-seed: var(--ink-900);
+    color: var(--gold-soft);
+  }
+  .brand__mark {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+  .brand__fruit,
+  .brand__crown,
+  .brand__seeds {
+    fill: currentColor;
+  }
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .brand__name {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 1.22rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand--inverse .brand__name {
+    color: var(--cream);
+  }
+  .brand__latin {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.56rem;
+    letter-spacing: 0.23em;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+  .brand--inverse .brand__latin {
+    color: rgba(255, 247, 234, 0.5);
+  }
+</style>

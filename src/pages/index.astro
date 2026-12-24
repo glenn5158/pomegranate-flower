@@ -1,0 +1,1953 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PomegranateArt from '../components/PomegranateArt.astro';
+import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { faqs } from '../data/faqs';
+
+const tickerItems = [
+  '商标检索',
+  '商标注册申请',
+  '变更 · 续展 · 转让',
+  '驳回复审',
+  '异议答辩',
+  '商标监测',
+  '作品著作权登记',
+  '软件著作权登记',
+];
+
+const painPoints = [
+  {
+    num: '壹',
+    title: '名字想好了，能不能注册？',
+    desc: '近似判断不是“看着不像”这么简单，需要结合类别、项目与在先权利综合评估。',
+  },
+  {
+    num: '贰',
+    title: '材料交上去了，然后呢？',
+    desc: '受理、审查、公告，每个节点意味着什么、可能遇到什么问题，应当提前心里有数。',
+  },
+  {
+    num: '叁',
+    title: '证书拿到了，就万事大吉？',
+    desc: '续展、变更、规范使用与使用证据留存，决定这枚商标能不能一直好用、管用。',
+  },
+];
+
+const smallServices = [
+  {
+    no: '03',
+    label: '商标 · 维护管理',
+    glyph: '续',
+    title: '变更 · 续展 · 转让',
+    desc: '公司改名、地址变更、商标到期或发生交易，及时把权利状态维护好。',
+    href: '/services/#trademark-maintenance',
+  },
+  {
+    no: '04',
+    label: '商标 · 争议应对',
+    glyph: '议',
+    title: '驳回复审 · 异议答辩',
+    desc: '收到官方通知先别慌，把握期限、看清理由，再判断下一步怎么走。',
+    href: '/services/#trademark-disputes',
+  },
+  {
+    no: '05',
+    label: '商标 · 品牌保护',
+    glyph: '护',
+    title: '监测 · 无效宣告',
+    desc: '持续关注近似商标，尽早发现风险，为品牌竖起一道防线。',
+    href: '/services/#trademark-protection',
+  },
+];
+
+const steps = [
+  {
+    no: '01',
+    title: '需求沟通',
+    tag: '了解需求',
+    desc: '了解品牌名称、业务范围与使用场景，明确本次保护需求。',
+  },
+  {
+    no: '02',
+    title: '检索评估',
+    tag: '风险前置',
+    desc: '查询在先近似商标，评估可注册性，如实说明风险与建议。',
+  },
+  {
+    no: '03',
+    title: '方案与委托',
+    tag: '明明白白',
+    desc: '确认申请类别、商品 / 服务项目与服务费用，签署委托合同。',
+  },
+  {
+    no: '04',
+    title: '提交申请',
+    tag: '材料递交',
+    desc: '整理并递交申请材料，跟进受理通知；如需补正，及时协助处理。',
+  },
+  {
+    no: '05',
+    title: '审查与公告',
+    tag: '节点同步',
+    desc: '跟踪实质审查进展；初审公告后进入三个月异议期，如遇异议及时协助应对。',
+  },
+  {
+    no: '06',
+    title: '核准注册',
+    tag: '长期陪伴',
+    desc: '领取电子注册证，并继续提供续展、变更等长期提醒与服务。',
+  },
+];
+
+const reasons = [
+  {
+    num: '壹',
+    title: '专注商标与版权',
+    desc: '把两件事做深做透，持续跟进商标审查与版权登记的规则变化。',
+  },
+  {
+    num: '贰',
+    title: '先评估，后建议',
+    desc: '不急着递交申请。先看检索与材料情况，把风险、周期和可选路径讲清楚。',
+  },
+  {
+    num: '叁',
+    title: '收费明明白白',
+    desc: '官费与服务费分开说明，服务范围和费用构成在签约前逐项确认。',
+  },
+  {
+    num: '肆',
+    title: '沟通及时直接',
+    desc: '申请、审查、公告等关键节点主动同步；收到官方文件，第一时间沟通应对。',
+  },
+];
+
+const guides = [
+  {
+    no: '01',
+    tone: 'rose',
+    category: '注册前必读',
+    glyph: '查',
+    title: '商标注册前，先想清楚这 5 件事',
+    excerpt: '查什么、怎么选类别、需要哪些材料，以及为什么说“申请在先”很重要。',
+    href: '/guides/#before-filing',
+  },
+  {
+    no: '02',
+    tone: 'amber',
+    category: '风险应对',
+    glyph: '议',
+    title: '商标被驳回了，还有机会吗？',
+    excerpt: '先别急着放弃。看懂驳回理由、把握法定期限，是决定下一步的关键。',
+    href: '/guides/#refusal',
+  },
+  {
+    no: '03',
+    tone: 'ink',
+    category: '注册后管理',
+    glyph: '续',
+    title: '拿到注册证之后，别忘了这些事',
+    excerpt: '续展、变更、使用证据留存——注册只是品牌保护的第一步。',
+    href: '/guides/#after-registration',
+  },
+  {
+    no: '04',
+    tone: 'red',
+    category: '版权登记',
+    glyph: '版',
+    title: '哪些作品可以做版权登记？',
+    excerpt: '从美术、文字到计算机软件，先分清楚作品类型与所需材料。',
+    href: '/guides/#copyright',
+  },
+];
+
+const homeFaqCount = 6;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.slice(0, homeFaqCount).map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<BaseLayout jsonLd={faqSchema}>
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__wash" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">
+          <span class="hero__eyebrow-dot"></span>
+          石家庄本地 · 专注商标与版权服务
+        </p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line">每一粒创新的种子，</span>
+          <span class="hero__line hero__line--accent">
+            都值得被守护。
+            <svg class="hero__underline" viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M5 13 C 90 5, 170 16, 250 9 S 370 5, 415 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+          </span>
+        </h1>
+        <p class="hero__lead">
+          {site.name}，专注<strong>商标</strong>与<strong>版权</strong>服务。从一次申请前检索、一件作品的登记，到商标的续展与保护，我们把复杂的规则讲明白，把关键的节点管到位。
+        </p>
+        <div class="hero__actions">
+          <a href="/contact/" class="btn btn--primary">
+            预约商标 / 版权咨询
+            <Icon name="arrow-up-right" size={18} />
+          </a>
+          <a href="/services/" class="btn btn--ghost">
+            查看服务内容
+            <Icon name="arrow-right" size={18} />
+          </a>
+        </div>
+        <ul class="hero__assurances" aria-label="服务特点">
+          <li><Icon name="check" size={15} stroke={2} />先检索，再规划</li>
+          <li><Icon name="check" size={15} stroke={2} />关键节点及时同步</li>
+          <li><Icon name="check" size={15} stroke={2} />收费构成签约前说明</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__art-wrap">
+          <div class="hero__halo" aria-hidden="true"></div>
+          <PomegranateArt />
+          <span class="hero__tag hero__tag--1"><span class="dot"></span>商标注册申请</span>
+          <span class="hero__tag hero__tag--2"><span class="dot"></span>作品著作权登记</span>
+          <span class="hero__tag hero__tag--3"><span class="dot"></span>软件著作权登记</span>
+          <span class="hero__seal" aria-hidden="true"><span>石榴</span><span>花印</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Ticker ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {
+        [0, 1].map(() => (
+          <div class="ticker__group">
+            {tickerItems.map((item) => (
+              <span class="ticker__item">
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                  <path d="M8 0c.7 4.7 2.3 6.4 8 8-5.7 1.6-7.3 3.3-8 8-.7-4.7-2.3-6.4-8-8 5.7-1.6 7.3-3.3 8-8Z" fill="currentColor"></path>
+                </svg>
+                {item}
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- ============ 01 痛点 ============ -->
+  <section class="pain section" aria-labelledby="pain-title">
+    <div class="container pain__grid">
+      <div class="pain__intro" data-reveal>
+        <p class="eyebrow">01 — 我们看到的</p>
+        <h2 class="section-title pain__title" id="pain-title">
+          一个好名字，<br />值得被<span class="red-em">认真对待</span>。
+        </h2>
+        <p class="section-lead">
+          很多创业者找到我们时，手里只有一个想好的名字，或者一份看不太懂的官方通知。商标这件事，难的不是填表，而是每一步都判断清楚、提前想到。
+        </p>
+        <div class="pain__statement">
+          <Icon name="quote" size={32} />
+          <p>我们把复杂的规则讲明白，<br />把关键的动作做在前面。</p>
+        </div>
+      </div>
+
+      <ol class="pain__list">
+        {
+          painPoints.map((item, i) => (
+            <li class="pain-item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <span class="pain-item__num" aria-hidden="true">{item.num}</span>
+              <div class="pain-item__body">
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 02 核心服务 ============ -->
+  <section class="services section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">02 — 核心服务</p>
+          <h2 class="section-title section-head__title" id="services-title">
+            一枚商标，<br class="br-mobile" />一件作品，<br />都值得<span class="red-em">专业以待</span>。
+          </h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--reveal-delay:120ms">
+          <p class="section-lead">
+            以商标和版权为两大主业：商标覆盖从申请到保护的全周期，版权覆盖作品与软件著作权的登记及后续管理。
+          </p>
+          <a href="/services/" class="text-link">查看全部服务 <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+
+      <div class="bento">
+        <article class="svc svc--dark" data-reveal>
+          <div class="svc__top">
+            <span class="pill pill--light">商标 · 核心服务</span>
+            <span class="svc__no latin">01</span>
+          </div>
+          <span class="svc__watermark" aria-hidden="true">标</span>
+          <div class="svc__body">
+            <h3 class="svc__title">商标注册申请</h3>
+            <p class="svc__desc">
+              从申请前检索、类别与项目规划，到材料整理与递交，把品牌的第一步走稳。
+            </p>
+            <ul class="svc__list">
+              <li>近似检索与可注册性初评</li>
+              <li>类别与商品 / 服务项目规划</li>
+              <li>申请材料整理、递交与进度跟踪</li>
+            </ul>
+          </div>
+          <a href="/services/#trademark-registration" class="svc__link" aria-label="了解商标注册申请服务">
+            了解服务
+            <span class="svc__arrow"><Icon name="arrow-up-right" size={18} /></span>
+          </a>
+        </article>
+
+        <article class="svc svc--red" data-reveal style="--reveal-delay:100ms">
+          <div class="svc__top">
+            <span class="pill pill--light">版权 · 核心服务</span>
+            <span class="svc__no latin">02</span>
+          </div>
+          <span class="svc__watermark" aria-hidden="true">版</span>
+          <div class="svc__body">
+            <h3 class="svc__title">版权登记</h3>
+            <p class="svc__desc">
+              作品完成的那一刻，权利已经产生。版权登记，是为它留下一份清晰、可查的权利凭证。
+            </p>
+            <ul class="svc__list">
+              <li>作品著作权登记（美术、文字、摄影等）</li>
+              <li>计算机软件著作权登记</li>
+              <li>登记材料整理与流程跟进</li>
+            </ul>
+          </div>
+          <a href="/services/#copyright-works" class="svc__link" aria-label="了解版权登记服务">
+            了解服务
+            <span class="svc__arrow"><Icon name="arrow-up-right" size={18} /></span>
+          </a>
+        </article>
+
+        {
+          smallServices.map((item, i) => (
+            <article class="svc svc--small" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <div class="svc__top">
+                <span class="pill pill--ink">{item.label}</span>
+                <span class="svc__no latin">{item.no}</span>
+              </div>
+              <span class="svc__watermark" aria-hidden="true">{item.glyph}</span>
+              <div class="svc__body">
+                <h3 class="svc__title">{item.title}</h3>
+                <p class="svc__desc">{item.desc}</p>
+              </div>
+              <a href={item.href} class="svc__link" aria-label={`了解${item.title}服务`}>
+                了解服务
+                <span class="svc__arrow"><Icon name="arrow-up-right" size={17} /></span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 办理流程 ============ -->
+  <section class="process section" aria-labelledby="process-title">
+    <div class="container process__grid">
+      <div class="process__intro" data-reveal>
+        <p class="eyebrow">03 — 办理流程</p>
+        <h2 class="section-title process__title" id="process-title">
+          商标注册，<br />一步一步有数。
+        </h2>
+        <p class="section-lead">
+          从第一次沟通到拿到注册证，每个阶段做什么、可能遇到什么，都提前跟您说清楚。
+        </p>
+        <div class="process__note">
+          <p class="process__note-title">
+            <Icon name="clock" size={18} />
+            关于时间与结果
+          </p>
+          <p>
+            顺利情况下，从提交申请到核准注册通常需要数月时间。若遇补正、驳回或异议，周期会相应延长。审查周期与结果以国家知识产权局实际通知为准。
+          </p>
+        </div>
+        <a href="/guides/#materials" class="text-link process__more">
+          办理前要准备什么 <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <ol class="steps">
+        {
+          steps.map((step, i) => (
+            <li class="step" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <div class="step__marker" aria-hidden="true">
+                <span>{step.no}</span>
+              </div>
+              <div class="step__content">
+                <div class="step__head">
+                  <h3>{step.title}</h3>
+                  <span class="step__tag">{step.tag}</span>
+                </div>
+                <p>{step.desc}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 04 为什么是石榴花 ============ -->
+  <section class="why theme-dark section" aria-labelledby="why-title">
+    <span class="why__bg" aria-hidden="true">守</span>
+    <div class="container why__grid">
+      <div class="why__intro" data-reveal>
+        <p class="eyebrow eyebrow--light">04 — 为什么是石榴花</p>
+        <h2 class="section-title why__title" id="why-title">
+          不夸大承诺，<br />把每一步做扎实。
+        </h2>
+        <p class="section-lead">
+          商标和版权服务，不是一锤子买卖。我们希望成为石家庄本地企业身边，那个随时能问、敢说真话、办事靠谱的知识产权顾问。
+        </p>
+        <div class="why__quote">
+          <Icon name="quote" size={36} />
+          <p>我们不给“包过”的承诺，<br />只给每一步都经得起推敲的专业。</p>
+        </div>
+      </div>
+
+      <ul class="why__values">
+        {
+          reasons.map((reason, i) => (
+            <li class="value" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <span class="value__num" aria-hidden="true">{reason.num}</span>
+              <h3 class="value__title">{reason.title}</h3>
+              <p class="value__desc">{reason.desc}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 05 办理指南 ============ -->
+  <section class="guides section" aria-labelledby="guides-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">05 — 办理前先了解</p>
+          <h2 class="section-title section-head__title" id="guides-title">
+            先弄明白，<br />再决定<span class="red-em">怎么办</span>。
+          </h2>
+        </div>
+        <div class="section-head__aside" data-reveal style="--reveal-delay:120ms">
+          <p class="section-lead">
+            商标和版权没有想象中神秘，但确实有不少细节。这几篇指南，帮你在做决定之前先把关键问题想清楚。
+          </p>
+          <a href="/guides/" class="text-link">阅读更多办理指南 <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        {
+          guides.map((guide, i) => (
+            <article class="guide-card" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <a href={guide.href} class="guide-card__link" aria-label={`阅读指南：${guide.title}`}>
+                <div class={`guide-card__visual guide-card__visual--${guide.tone}`} aria-hidden="true">
+                  <span class="guide-card__no latin">{guide.no}</span>
+                  <span class="guide-card__glyph">{guide.glyph}</span>
+                  <span class="guide-card__category"><span class="dot"></span>{guide.category}</span>
+                </div>
+                <div class="guide-card__body">
+                  <h3>{guide.title}</h3>
+                  <p>{guide.excerpt}</p>
+                  <span class="text-link">阅读指南 <Icon name="arrow-right" size={16} /></span>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 常见问题 ============ -->
+  <section class="home-faq section" aria-labelledby="home-faq-title">
+    <div class="container home-faq__grid">
+      <div class="home-faq__intro" data-reveal>
+        <p class="eyebrow">06 — 常见问题</p>
+        <h2 class="section-title home-faq__title" id="home-faq-title">
+          开始之前，<br />你可能还想问。
+        </h2>
+        <p class="section-lead">
+          我们把客户最常问的问题整理在这里。如果没找到答案，欢迎直接联系我们，把情况说一说。
+        </p>
+        <a href="/guides/#faq" class="text-link home-faq__all">查看全部问答 <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="home-faq__list" data-reveal style="--reveal-delay:120ms">
+        <FaqList limit={homeFaqCount} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  /* ========================================================================
+     Hero
+     ======================================================================== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(44px, 5.5vw, 78px) clamp(54px, 6vw, 86px);
+  }
+
+  .hero__wash {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 46% 54% at 78% 44%, rgba(203, 74, 67, 0.14), transparent 68%),
+      radial-gradient(ellipse 40% 50% at 94% 86%, rgba(217, 181, 124, 0.2), transparent 68%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(24px, 3.6vw, 56px);
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px 7px 12px;
+    border: 1px solid rgba(174, 40, 51, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 247, 234, 0.55);
+    color: var(--red-deep);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    animation: hero-rise 0.9s var(--ease) 0.05s both;
+  }
+
+  .hero__eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 4px rgba(174, 40, 51, 0.13);
+  }
+
+  .hero__title {
+    margin-top: clamp(22px, 2.4vw, 32px);
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4.4vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: 0.012em;
+    color: var(--ink);
+    animation: hero-rise 1s var(--ease) 0.12s both;
+  }
+
+  .hero__line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero__line--accent {
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    padding-bottom: 0.1em;
+    color: var(--red);
+    font-weight: 900;
+  }
+
+  .hero__underline {
+    position: absolute;
+    left: 1%;
+    bottom: -0.06em;
+    z-index: -1;
+    width: 97%;
+    height: 0.25em;
+    color: var(--coral);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .hero__lead {
+    max-width: 33em;
+    margin-top: clamp(22px, 2.4vw, 30px);
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 1.15vw, 1.1rem);
+    line-height: 1.95;
+    animation: hero-rise 0.95s var(--ease) 0.22s both;
+  }
+
+  .hero__lead strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: clamp(28px, 3vw, 38px);
+    animation: hero-rise 0.95s var(--ease) 0.32s both;
+  }
+
+  .hero__assurances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin-top: clamp(28px, 3vw, 38px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    letter-spacing: 0.025em;
+    animation: hero-rise 0.95s var(--ease) 0.42s both;
+  }
+
+  .hero__assurances li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .hero__assurances :global(svg) {
+    flex: none;
+    color: var(--red);
+  }
+
+  .hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    animation: hero-art-in 1.3s var(--ease) 0.18s both;
+  }
+
+  .hero__art-wrap {
+    position: relative;
+    width: min(100%, 548px);
+    aspect-ratio: 1;
+  }
+
+  .hero__halo {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 48%, rgba(255, 247, 234, 0.94) 0%, rgba(255, 247, 234, 0.56) 42%, rgba(255, 247, 234, 0) 70%);
+    filter: blur(2px);
+  }
+
+  .hero__art-wrap :global(.art) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__tag {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px 9px 13px;
+    border: 1px solid rgba(36, 26, 23, 0.09);
+    border-radius: 999px;
+    background: rgba(252, 248, 241, 0.86);
+    box-shadow: 0 16px 32px -22px rgba(36, 26, 23, 0.55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.045em;
+    line-height: 1.5;
+    white-space: nowrap;
+    animation: hero-float 6.8s ease-in-out infinite;
+  }
+
+  .hero__tag .dot {
+    width: 6px;
+    height: 6px;
+    color: var(--red);
+  }
+
+  .hero__tag--1 {
+    top: 4%;
+    left: -3%;
+    animation-delay: -1.2s;
+  }
+
+  .hero__tag--2 {
+    top: 28%;
+    right: -4%;
+    animation-delay: -3.1s;
+  }
+
+  .hero__tag--3 {
+    bottom: 12%;
+    left: -6%;
+    animation-delay: -4.8s;
+  }
+
+  .hero__seal {
+    position: absolute;
+    right: 2%;
+    bottom: 6%;
+    z-index: 3;
+    display: grid;
+    width: 62px;
+    height: 62px;
+    grid-template-columns: repeat(2, 1fr);
+    place-content: center;
+    padding: 7px;
+    border-radius: 7px;
+    background: var(--red);
+    box-shadow:
+      0 14px 28px -14px rgba(100, 18, 29, 0.6),
+      inset 0 0 0 1.5px var(--red),
+      inset 0 0 0 2.5px rgba(255, 247, 234, 0.55);
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.18;
+    text-align: center;
+    transform: rotate(5deg);
+    animation: hero-float 7.5s ease-in-out -2s infinite;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-art-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.965);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -7px;
+    }
+  }
+
+  /* ========================================================================
+     Ticker
+     ======================================================================== */
+  .ticker {
+    position: relative;
+    z-index: 4;
+    overflow: hidden;
+    padding-block: 15px;
+    border-top: 1px solid rgba(255, 247, 234, 0.14);
+    border-bottom: 1px solid rgba(255, 247, 234, 0.14);
+    background-color: var(--red-deep);
+    background-image:
+      linear-gradient(90deg, rgba(100, 18, 29, 0.85) 0%, rgba(100, 18, 29, 0) 12%, rgba(100, 18, 29, 0) 88%, rgba(100, 18, 29, 0.85) 100%),
+      var(--noise-light);
+    background-size: auto, 180px 180px;
+    color: var(--cream);
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 38s linear infinite;
+  }
+
+  .ticker:hover .ticker__track {
+    animation-play-state: paused;
+  }
+
+  .ticker__group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 34px;
+    padding-right: 34px;
+  }
+
+  .ticker__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .ticker__item svg {
+    flex: none;
+    color: var(--gold-soft);
+    opacity: 0.9;
+  }
+
+  @keyframes ticker-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ========================================================================
+     01 Pain
+     ======================================================================== */
+  .pain {
+    padding-bottom: clamp(70px, 8vw, 112px);
+  }
+
+  .pain__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6.5vw, 108px);
+    align-items: start;
+  }
+
+  .pain__title {
+    margin-top: 20px;
+  }
+
+  .red-em {
+    color: var(--red);
+  }
+
+  .pain__intro .section-lead {
+    margin-top: 26px;
+  }
+
+  .pain__statement {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: clamp(32px, 4vw, 50px);
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .pain__statement :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--red);
+    opacity: 0.8;
+  }
+
+  .pain__statement p {
+    font-family: var(--serif);
+    font-size: clamp(1.18rem, 1.7vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .pain__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .pain-item {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(18px, 2.6vw, 36px);
+    padding-block: clamp(24px, 3vw, 34px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pain-item__num {
+    width: 2.6em;
+    flex: none;
+    padding-top: 2px;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--red);
+    opacity: 0.85;
+  }
+
+  .pain-item__body h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 1.65vw, 1.42rem);
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+  }
+
+  .pain-item__body p {
+    max-width: 36em;
+    margin-top: 9px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.92;
+  }
+
+  /* ========================================================================
+     02 Services
+     ======================================================================== */
+  .services {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--paper-soft);
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(16px, 1.8vw, 24px);
+  }
+
+  .svc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(24px, 2.8vw, 40px);
+    border-radius: clamp(22px, 2vw, 30px);
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.5s var(--ease),
+      border-color 0.4s;
+  }
+
+  .svc:hover {
+    transform: translateY(-4px);
+  }
+
+  .svc:focus-within {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+  }
+
+  .svc--dark {
+    grid-column: span 7;
+    min-height: 500px;
+    background-color: var(--ink-900);
+    background-image:
+      radial-gradient(85% 85% at 92% 100%, rgba(174, 40, 51, 0.42) 0%, rgba(28, 19, 17, 0) 62%),
+      radial-gradient(60% 60% at 0% 0%, rgba(217, 181, 124, 0.1) 0%, rgba(28, 19, 17, 0) 60%),
+      var(--noise-light);
+    background-size: auto, auto, 180px 180px;
+    background-blend-mode: normal, normal, soft-light;
+    box-shadow: 0 30px 54px -38px rgba(28, 19, 17, 0.8);
+    color: var(--cream);
+  }
+
+  .svc--red {
+    grid-column: span 5;
+    min-height: 500px;
+    background-color: #8e1d29;
+    background-image:
+      radial-gradient(95% 90% at 95% 4%, rgba(255, 172, 124, 0.36) 0%, rgba(142, 29, 41, 0) 56%),
+      linear-gradient(150deg, #a12632 0%, #871a27 60%, #6d111c 100%),
+      var(--noise-light);
+    background-size: auto, auto, 180px 180px;
+    background-blend-mode: normal, normal, soft-light;
+    box-shadow: 0 30px 54px -38px rgba(100, 18, 29, 0.85);
+    color: var(--cream);
+  }
+
+  .svc--dark:hover {
+    box-shadow: 0 36px 62px -36px rgba(28, 19, 17, 0.8);
+  }
+
+  .svc--red:hover {
+    box-shadow: 0 36px 62px -36px rgba(100, 18, 29, 0.85);
+  }
+
+  .svc--small {
+    grid-column: span 4;
+    min-height: 272px;
+    padding: clamp(24px, 2.3vw, 32px);
+    border: 1px solid var(--line);
+    background: rgba(252, 248, 241, 0.72);
+    color: var(--ink);
+  }
+
+  .svc--small:hover {
+    border-color: rgba(174, 40, 51, 0.24);
+    background: rgba(255, 252, 247, 0.96);
+    box-shadow: 0 26px 46px -34px rgba(36, 26, 23, 0.42);
+  }
+
+  .svc__top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .svc__no {
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: currentColor;
+    opacity: 0.5;
+  }
+
+  .svc--small .pill {
+    padding: 4px 11px;
+    font-size: 0.71rem;
+    letter-spacing: 0.08em;
+  }
+
+  .svc__watermark {
+    position: absolute;
+    right: -0.02em;
+    bottom: -0.2em;
+    z-index: 0;
+    font-family: var(--serif);
+    font-size: clamp(12rem, 21vw, 19rem);
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 247, 234, 0.05);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .svc--red .svc__watermark {
+    color: rgba(255, 227, 190, 0.085);
+  }
+
+  .svc--small .svc__watermark {
+    right: 0.02em;
+    bottom: -0.24em;
+    font-size: clamp(7.5rem, 10vw, 10rem);
+    color: rgba(36, 26, 23, 0.045);
+  }
+
+  .svc__body {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding-top: clamp(52px, 6vw, 90px);
+  }
+
+  .svc__title {
+    font-family: var(--serif);
+    font-size: clamp(1.72rem, 2.55vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+  }
+
+  .svc--small .svc__body {
+    margin-top: 0;
+    padding-top: clamp(34px, 3.6vw, 50px);
+  }
+
+  .svc--small .svc__title {
+    font-size: clamp(1.3rem, 1.7vw, 1.56rem);
+    letter-spacing: 0.015em;
+    color: var(--ink);
+  }
+
+  .svc__desc {
+    max-width: 28em;
+    margin-top: 14px;
+    color: rgba(255, 247, 234, 0.74);
+    font-size: 0.96rem;
+    line-height: 1.9;
+  }
+
+  .svc--small .svc__desc {
+    max-width: 22em;
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 0.91rem;
+    line-height: 1.86;
+  }
+
+  .svc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 22px;
+  }
+
+  .svc__list li {
+    position: relative;
+    padding-left: 15px;
+    color: rgba(255, 247, 234, 0.88);
+    font-size: 0.89rem;
+    line-height: 1.75;
+  }
+
+  .svc__list li::before {
+    content: '';
+    position: absolute;
+    top: 0.72em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+  }
+
+  .svc__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+    color: var(--cream);
+    font-size: 0.89rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1;
+  }
+
+  .svc__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+  }
+
+  .svc__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 247, 234, 0.34);
+    border-radius: 50%;
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      border-color 0.35s var(--ease),
+      transform 0.35s var(--ease);
+  }
+
+  .svc:hover .svc__arrow {
+    border-color: var(--cream);
+    background: var(--cream);
+    color: var(--red-deep);
+    transform: translate(2px, -2px);
+  }
+
+  .svc--small .svc__link {
+    margin-top: 22px;
+    color: var(--red);
+    font-size: 0.86rem;
+  }
+
+  .svc--small .svc__arrow {
+    width: 34px;
+    height: 34px;
+    border-color: rgba(174, 40, 51, 0.28);
+  }
+
+  .svc--small:hover .svc__arrow {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--cream);
+  }
+
+  /* ========================================================================
+     03 Process
+     ======================================================================== */
+  .process__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: start;
+    gap: clamp(40px, 6vw, 100px);
+  }
+
+  .process__intro {
+    position: sticky;
+    top: calc(var(--header-h) + 42px);
+  }
+
+  .process__title {
+    margin-top: 20px;
+  }
+
+  .process__intro .section-lead {
+    margin-top: 24px;
+  }
+
+  .process__note {
+    margin-top: clamp(28px, 3.2vw, 40px);
+    padding: 20px 24px 22px;
+    border-left: 2px solid var(--red);
+    border-radius: 0 16px 16px 0;
+    background: rgba(174, 40, 51, 0.055);
+  }
+
+  .process__note-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--red-deep);
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .process__note-title :global(svg) {
+    flex: none;
+  }
+
+  .process__note p:last-child {
+    color: var(--ink-soft);
+    font-size: 0.89rem;
+    line-height: 1.9;
+  }
+
+  .process__more {
+    margin-top: 24px;
+  }
+
+  .steps {
+    position: relative;
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: clamp(16px, 2.2vw, 28px);
+    padding-bottom: clamp(22px, 2.4vw, 32px);
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 64px;
+    bottom: 2px;
+    left: 30.5px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(174, 40, 51, 0.36), var(--line));
+  }
+
+  .step:last-child::before {
+    display: none;
+  }
+
+  .step__marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 62px;
+    height: 62px;
+    place-items: center;
+    border: 1px solid rgba(174, 40, 51, 0.28);
+    border-radius: 50%;
+    background: var(--paper-soft);
+    box-shadow: 0 0 0 6px var(--paper);
+    color: var(--red-deep);
+    font-family: var(--latin);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      border-color 0.35s var(--ease),
+      transform 0.35s var(--ease);
+  }
+
+  .step:hover .step__marker {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--cream);
+    transform: scale(1.04);
+  }
+
+  .step__content {
+    padding: 8px 0 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .step:last-child .step__content {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .step__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 18px;
+  }
+
+  .step__head h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.24rem, 1.65vw, 1.46rem);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.025em;
+    color: var(--ink);
+  }
+
+  .step__tag {
+    color: var(--ink-mute);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+  }
+
+  .step__content p {
+    max-width: 37em;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.92;
+  }
+
+  /* ========================================================================
+     04 Why
+     ======================================================================== */
+  .why {
+    padding-block: clamp(88px, 10vw, 148px);
+  }
+
+  .why__bg {
+    position: absolute;
+    right: -0.06em;
+    bottom: -0.3em;
+    z-index: -1;
+    font-family: var(--serif);
+    font-size: clamp(16rem, 34vw, 32rem);
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 247, 234, 0.026);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .why__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(42px, 6.5vw, 110px);
+  }
+
+  .why__title {
+    margin-top: 20px;
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+  }
+
+  .why__intro .section-lead {
+    margin-top: 26px;
+  }
+
+  .why__quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: clamp(32px, 4.4vw, 54px);
+    padding-top: 28px;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .why__quote :global(svg) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--gold-soft);
+    opacity: 0.85;
+  }
+
+  .why__quote p {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 1.55vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.85;
+    letter-spacing: 0.025em;
+    color: var(--cream);
+  }
+
+  .why__values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 3.2vw, 44px) clamp(26px, 3vw, 44px);
+    padding-top: 8px;
+  }
+
+  .value {
+    padding-top: 24px;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .value__num {
+    display: block;
+    color: var(--gold-soft);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .value__title {
+    margin-top: 14px;
+    font-family: var(--serif);
+    font-size: clamp(1.16rem, 1.5vw, 1.32rem);
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: 0.03em;
+    color: var(--cream);
+  }
+
+  .value__desc {
+    margin-top: 10px;
+    color: rgba(255, 247, 234, 0.67);
+    font-size: 0.91rem;
+    line-height: 1.92;
+  }
+
+  /* ========================================================================
+     05 Guides
+     ======================================================================== */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 1.8vw, 24px);
+  }
+
+  .guide-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: clamp(20px, 1.9vw, 26px);
+    background: rgba(252, 248, 241, 0.8);
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.5s var(--ease),
+      border-color 0.4s;
+  }
+
+  .guide-card:hover {
+    border-color: rgba(174, 40, 51, 0.24);
+    box-shadow: 0 30px 54px -38px rgba(36, 26, 23, 0.45);
+    transform: translateY(-6px);
+  }
+
+  .guide-card:focus-within {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+  }
+
+  .guide-card__link {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .guide-card__visual {
+    position: relative;
+    display: flex;
+    height: 178px;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 20px 22px;
+    isolation: isolate;
+  }
+
+  .guide-card__visual::before,
+  .guide-card__visual::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    pointer-events: none;
+  }
+
+  .guide-card__visual::before {
+    top: -52px;
+    right: -32px;
+    width: 168px;
+    height: 168px;
+    opacity: 0.22;
+  }
+
+  .guide-card__visual::after {
+    top: -14px;
+    right: 26px;
+    width: 92px;
+    height: 92px;
+    border-style: dashed;
+    opacity: 0.3;
+  }
+
+  .guide-card__visual--rose {
+    background:
+      radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.72), transparent 46%),
+      linear-gradient(140deg, #f1d5cd 0%, #f8e9df 100%);
+    color: #9d2430;
+  }
+
+  .guide-card__visual--amber {
+    background:
+      radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.65), transparent 46%),
+      linear-gradient(140deg, #ecd6b3 0%, #f7ecdb 100%);
+    color: #8f602a;
+  }
+
+  .guide-card__visual--ink {
+    background:
+      radial-gradient(circle at 88% 8%, rgba(174, 40, 51, 0.42) 0%, transparent 54%),
+      linear-gradient(140deg, #2b1c18 0%, #1b1210 100%);
+    color: var(--gold-soft);
+  }
+
+  .guide-card__visual--red {
+    background:
+      radial-gradient(circle at 88% 8%, rgba(255, 178, 130, 0.38) 0%, transparent 54%),
+      linear-gradient(140deg, #a32632 0%, #781622 100%);
+    color: var(--cream);
+  }
+
+  .guide-card__no {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    opacity: 0.72;
+  }
+
+  .guide-card__glyph {
+    position: absolute;
+    right: 14px;
+    bottom: -24px;
+    z-index: 0;
+    font-family: var(--serif);
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.9;
+    transform: rotate(-4deg);
+    transition: transform 0.55s var(--ease);
+    user-select: none;
+  }
+
+  .guide-card:hover .guide-card__glyph {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .guide-card__category {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 250, 241, 0.78);
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .guide-card__category .dot {
+    width: 5px;
+    height: 5px;
+    color: var(--red);
+  }
+
+  .guide-card__visual--ink .guide-card__category,
+  .guide-card__visual--red .guide-card__category {
+    background: rgba(28, 19, 17, 0.3);
+    color: var(--cream);
+    box-shadow: inset 0 0 0 1px rgba(255, 247, 234, 0.22);
+  }
+
+  .guide-card__visual--ink .guide-card__category .dot,
+  .guide-card__visual--red .guide-card__category .dot {
+    color: var(--gold-soft);
+  }
+
+  .guide-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px 24px 26px;
+  }
+
+  .guide-card__body h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.16rem, 1.35vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.58;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+    transition: color 0.25s;
+    text-wrap: balance;
+  }
+
+  .guide-card:hover .guide-card__body h3 {
+    color: var(--red-deep);
+  }
+
+  .guide-card__body p {
+    flex: 1;
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.88;
+  }
+
+  .guide-card__body .text-link {
+    margin-top: 22px;
+    font-size: 0.87rem;
+  }
+
+  .guide-card:hover .text-link :global(svg) {
+    transform: translateX(4px);
+  }
+
+  /* ========================================================================
+     06 FAQ
+     ======================================================================== */
+  .home-faq {
+    border-top: 1px solid var(--line);
+    background-color: var(--paper-soft);
+  }
+
+  .home-faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    gap: clamp(40px, 6.5vw, 104px);
+  }
+
+  .home-faq__title {
+    margin-top: 20px;
+  }
+
+  .home-faq__intro .section-lead {
+    margin-top: 24px;
+  }
+
+  .home-faq__all {
+    margin-top: 24px;
+  }
+
+  /* ========================================================================
+     响应式
+     ======================================================================== */
+  @media (max-width: 1120px) {
+    .guide-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .guide-card__visual {
+      height: 166px;
+    }
+
+    .guide-card__glyph {
+      font-size: 5.4rem;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 18px;
+    }
+
+    .hero__tag {
+      font-size: 0.76rem;
+      padding: 8px 13px 8px 11px;
+    }
+
+    .hero__seal {
+      width: 54px;
+      height: 54px;
+      font-size: 0.92rem;
+    }
+
+    .svc--dark {
+      grid-column: span 12;
+      min-height: 430px;
+    }
+
+    .svc--red {
+      grid-column: span 12;
+      min-height: 430px;
+    }
+
+    .svc__body {
+      padding-top: 48px;
+    }
+
+    .svc--small {
+      grid-column: span 6;
+    }
+
+    .svc--small:last-child {
+      grid-column: span 12;
+      min-height: 228px;
+    }
+
+    .svc--small:last-child .svc__body {
+      padding-top: 28px;
+    }
+
+    .pain__grid,
+    .why__grid,
+    .process__grid,
+    .home-faq__grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    .process__intro {
+      position: static;
+    }
+
+    .why__values {
+      gap: 30px 36px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      padding-top: 36px;
+    }
+
+    .hero__title {
+      font-size: clamp(2.25rem, 5.8vw, 3.9rem);
+    }
+
+    .hero__inner {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .hero__copy {
+      text-align: left;
+    }
+
+    .hero__visual {
+      margin-top: 2px;
+    }
+
+    .hero__art-wrap {
+      width: min(100%, 480px);
+    }
+
+    .hero__tag--1 {
+      left: 0;
+    }
+
+    .hero__tag--2 {
+      right: 0;
+    }
+
+    .hero__tag--3 {
+      left: 2%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__title {
+      font-size: clamp(1.88rem, 9.35vw, 2.65rem);
+      letter-spacing: 0.005em;
+    }
+
+    .hero__actions {
+      gap: 11px;
+    }
+
+    .hero__actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .hero__assurances {
+      gap: 8px 18px;
+      font-size: 0.8rem;
+    }
+
+    .hero__tag {
+      font-size: 0.72rem;
+      padding: 7px 12px 7px 10px;
+      gap: 6px;
+    }
+
+    .hero__tag--1 {
+      top: 6%;
+      left: 0;
+    }
+
+    .hero__tag--2 {
+      top: 24%;
+      right: 0;
+    }
+
+    .hero__tag--3 {
+      bottom: 11%;
+      left: 0;
+    }
+
+    .hero__seal {
+      right: 3%;
+      bottom: 2%;
+      width: 48px;
+      height: 48px;
+      padding: 5px;
+      font-size: 0.8rem;
+    }
+
+    .ticker {
+      padding-block: 13px;
+    }
+
+    .ticker__item {
+      font-size: 0.88rem;
+    }
+
+    .ticker__group {
+      gap: 24px;
+      padding-right: 24px;
+    }
+
+    .pain-item {
+      gap: 14px;
+    }
+
+    .pain-item__num {
+      width: 2.1em;
+    }
+
+    .svc--small {
+      grid-column: span 12;
+      min-height: 220px;
+    }
+
+    .svc--small:last-child {
+      grid-column: span 12;
+      min-height: 220px;
+    }
+
+    .svc--dark,
+    .svc--red {
+      min-height: 410px;
+    }
+
+    .svc__watermark {
+      font-size: 11rem;
+    }
+
+    .step {
+      grid-template-columns: 50px minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .step__marker {
+      width: 50px;
+      height: 50px;
+      font-size: 1.08rem;
+      box-shadow: 0 0 0 5px var(--paper);
+    }
+
+    .step::before {
+      top: 52px;
+      left: 24.5px;
+    }
+
+    .step__content {
+      padding-top: 4px;
+    }
+
+    .why__values {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .guide-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .guide-card__visual {
+      height: 152px;
+    }
+
+    .guide-card__glyph {
+      font-size: 5.2rem;
+      bottom: -20px;
+    }
+
+    .guide-card__body {
+      padding: 22px 22px 24px;
+    }
+  }
+</style>

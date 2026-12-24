@@ -1,0 +1,919 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref, mailHref, placeholders } from '../config/site';
+
+const hasWechatQr = Boolean(site.contact.wechatQr);
+
+const channels = [
+  {
+    key: 'phone',
+    label: '咨询电话',
+    en: 'Phone',
+    icon: 'phone' as const,
+    value: site.contact.phone,
+    placeholder: placeholders.phone,
+    href: telHref(),
+    hint: '来电时可以先说明您的商标或版权需求，方便我们更快了解情况。',
+    qr: '',
+  },
+  {
+    key: 'wechat',
+    label: '顾问微信',
+    en: 'WeChat',
+    icon: 'wechat' as const,
+    value: site.contact.wechat || (hasWechatQr ? '扫码添加顾问微信' : ''),
+    placeholder: placeholders.wechat,
+    href: '',
+    hint: hasWechatQr
+      ? '扫描二维码添加顾问微信，添加时请备注「商标咨询」或「版权咨询」。'
+      : '添加时请备注「商标咨询」或「版权咨询」，方便我们及时通过。',
+    qr: site.contact.wechatQr,
+  },
+  {
+    key: 'email',
+    label: '电子邮箱',
+    en: 'Email',
+    icon: 'mail' as const,
+    value: site.contact.email,
+    placeholder: placeholders.email,
+    href: mailHref(),
+    hint: '邮件里可以简单描述需求，我们会根据情况回复或进一步沟通。',
+    qr: '',
+  },
+];
+
+const topics = [
+  '商标注册与检索',
+  '变更 / 续展 / 转让',
+  '驳回复审 / 异议等通知',
+  '作品著作权登记',
+  '计算机软件著作权登记',
+  '其他问题',
+];
+---
+
+<BaseLayout
+  title="联系我们"
+  description="联系石家庄石榴花知识产权服务有限公司，咨询商标注册、商标变更续展、驳回复审、异议答辩、作品著作权登记、计算机软件著作权登记等商标与版权服务。"
+>
+  <div class="contact-page">
+    <PageHero
+      eyebrow="联系我们 · Contact"
+      title="把问题说清楚，"
+      highlight="我们一起想办法。"
+      lead="无论是一个还没定下来的名字、一件准备发布的作品，还是一份刚收到的官方通知，都可以先联系我们。先了解情况，再决定下一步，不必有压力。"
+      current="联系我们"
+      glyph="问"
+    />
+
+    <section class="contact section" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <!-- 左：联系方式 -->
+        <div class="contact__info">
+          <div data-reveal>
+            <p class="eyebrow">联系方式 · Get in Touch</p>
+            <h2 class="section-title contact__title" id="contact-title">找我们，<br />可以这样联系。</h2>
+            <p class="section-lead contact__lead">
+              电话、微信或邮箱都可以。如果您还不确定该办哪一项，也不用先想好答案，把目前的情况告诉我们即可。
+            </p>
+          </div>
+
+          <ul class="channels">
+            {
+              channels.map((channel, i) => (
+                <li
+                  id={channel.key === 'wechat' ? 'wechat' : undefined}
+                  class:list={['channel', { 'channel--empty': !channel.value && !channel.qr, 'channel--wechat': Boolean(channel.qr) }]}
+                  data-reveal
+                  style={`--reveal-delay:${i * 80}ms`}
+                >
+                  <span class="channel__icon">
+                    <Icon name={channel.icon} size={23} />
+                  </span>
+                  <div class="channel__body">
+                    <span class="channel__label">
+                      {channel.label}
+                      <small class="latin">{channel.en}</small>
+                    </span>
+                    {channel.href ? (
+                      <a class="channel__value" href={channel.href}>{channel.value}</a>
+                    ) : (
+                      <span
+                        class:list={['channel__value', { 'is-placeholder': !channel.value }]}
+                        data-placeholder={!channel.value ? channel.key : undefined}
+                      >
+                        {channel.value || channel.placeholder}
+                      </span>
+                    )}
+                    <p class="channel__hint">{channel.hint}</p>
+                  </div>
+                  {channel.qr && (
+                    <div class="channel__qr">
+                      <img
+                        src={channel.qr}
+                        alt="石家庄石榴花知识产权服务有限公司顾问微信二维码"
+                        width="128"
+                        height="128"
+                        loading="lazy"
+                      />
+                      <span>扫一扫，添加顾问</span>
+                    </div>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="contact__tip" data-reveal>
+            <Icon name="pen" size={20} />
+            <p>咨询小建议：提前准备好商标名称 / 图样、所属行业，或作品、软件的基本情况，沟通会更高效。</p>
+          </div>
+        </div>
+
+        <!-- 右：咨询表单 -->
+        <div class="form-card" data-reveal style="--reveal-delay: 120ms">
+          <div class="form-card__head">
+            <span class="pill pill--red">在线咨询 · Message</span>
+            <h2 class="form-card__title">先把需求留给我们</h2>
+            <p>请填写方便联系的信息。收到后，我们会根据您的情况进行沟通。</p>
+          </div>
+
+          <form
+            class="contact-form"
+            id="contact-form"
+            data-endpoint={site.formEndpoint}
+            novalidate
+          >
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-name">怎么称呼您 <span aria-hidden="true">*</span></label>
+                <input id="cf-name" name="name" type="text" required maxlength="40" autocomplete="name" placeholder="例如：王女士 / 李先生" />
+              </div>
+              <div class="field">
+                <label for="cf-phone">联系电话 <span aria-hidden="true">*</span></label>
+                <input id="cf-phone" name="phone" type="tel" required maxlength="24" inputmode="tel" autocomplete="tel" placeholder="手机或座机号码" />
+              </div>
+            </div>
+
+            <fieldset class="field field--topics">
+              <legend>您想咨询什么？ <span aria-hidden="true">*</span></legend>
+              <div class="topic-options">
+                {
+                  topics.map((topic, i) => (
+                    <label class="topic-option">
+                      <input type="radio" name="topic" value={topic} checked={i === 0} required />
+                      <span>{topic}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="cf-message">具体情况 <small>选填</small></label>
+              <textarea
+                id="cf-message"
+                name="message"
+                rows="4"
+                maxlength="1000"
+                placeholder="例如：想注册的名称或标样、所属行业、已经收到的通知类型等。不用写太长，我们会再和您确认细节。"></textarea>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" required />
+              <span class="consent__box" aria-hidden="true"><Icon name="check" size={12} stroke={2.6} /></span>
+              <span>我同意所填信息仅用于本次咨询沟通。</span>
+            </label>
+
+            <button type="submit" class="btn btn--primary btn--block form-submit" data-submit>
+              <span data-submit-text>提交咨询</span>
+              <Icon name="arrow-up-right" size={18} />
+            </button>
+
+            <p class="form-card__privacy">
+              <Icon name="shield" size={15} />
+              我们重视您的个人信息，所填内容仅用于本次咨询联系。
+            </p>
+          </form>
+
+          <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('contact-form');
+    const status = document.querySelector('[data-form-status]');
+    if (!form || !status) return;
+
+    const submitBtn = form.querySelector('[data-submit]');
+    const submitText = form.querySelector('[data-submit-text]');
+    const phoneInput = form.querySelector('#cf-phone');
+
+    const setStatus = (tone, title, message) => {
+      status.hidden = false;
+      status.className = `form-status form-status--${tone}`;
+      status.replaceChildren();
+      const heading = document.createElement('p');
+      heading.className = 'form-status__title';
+      heading.textContent = title;
+      const body = document.createElement('p');
+      body.className = 'form-status__text';
+      body.textContent = message;
+      status.append(heading, body);
+    };
+
+    const copyText = async (text, button) => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          // @ts-ignore 旧浏览器降级：Clipboard API 不可用时使用 execCommand
+          document.execCommand('copy');
+          helper.remove();
+        }
+        const original = button.textContent;
+        button.textContent = '已复制';
+        setTimeout(() => (button.textContent = original), 1800);
+      } catch (error) {
+        button.textContent = '复制失败，请手动选择文字复制';
+      }
+    };
+
+    const buildSummary = (data) =>
+      [
+        '【石榴花知识产权 · 咨询信息】',
+        `称呼：${data.name}`,
+        `联系电话：${data.phone}`,
+        `咨询方向：${data.topic}`,
+        `具体情况：${data.message || '（未填写）'}`,
+      ].join('\n');
+
+    const showPreview = (data) => {
+      const summary = buildSummary(data);
+      setStatus(
+        'preview',
+        '咨询内容已整理好',
+        '当前网站尚未接入在线提交服务，您可以先复制下面的内容，再通过页面上的电话、微信或邮箱发送给我们。',
+      );
+      const pre = document.createElement('pre');
+      pre.className = 'form-status__summary';
+      pre.textContent = summary;
+
+      const actions = document.createElement('div');
+      actions.className = 'form-status__actions';
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn--ghost btn--sm';
+      copyBtn.textContent = '复制咨询内容';
+      copyBtn.addEventListener('click', () => copyText(summary, copyBtn));
+      actions.appendChild(copyBtn);
+
+      status.append(pre, actions);
+      status.focus({ preventScroll: true });
+    };
+
+    const setLoading = (loading) => {
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      submitBtn.classList.toggle('is-loading', loading);
+      if (submitText) submitText.textContent = loading ? '正在提交…' : '提交咨询';
+    };
+
+    phoneInput?.addEventListener('input', () => phoneInput.setCustomValidity(''));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.hidden = true;
+
+      const phone = (phoneInput?.value || '').trim();
+      if (phoneInput && !/^[\d+\-\s()]{7,24}$/.test(phone)) {
+        phoneInput.setCustomValidity('请填写有效的联系电话，例如手机或座机号码。');
+      } else {
+        phoneInput?.setCustomValidity('');
+      }
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(form);
+      const data = {
+        name: String(formData.get('name') || '').trim(),
+        phone,
+        topic: String(formData.get('topic') || '').trim(),
+        message: String(formData.get('message') || '').trim(),
+        consent: formData.get('consent') === 'on',
+        source: 'website',
+        submittedAt: new Date().toISOString(),
+      };
+
+      if (String(formData.get('website') || '').trim()) return;
+
+      const endpoint = (form.dataset.endpoint || '').trim();
+      if (!endpoint) {
+        showPreview(data);
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        form.reset();
+        setStatus('success', '咨询已提交', '已收到您的信息，我们会尽快与您联系。');
+        status.focus({ preventScroll: true });
+      } catch (error) {
+        setStatus(
+          'error',
+          '提交没有成功',
+          '可能遇到了网络问题，请稍后重试，或直接通过电话、微信、邮箱联系我们。',
+        );
+        status.focus({ preventScroll: true });
+      } finally {
+        setLoading(false);
+      }
+    });
+  })();
+</script>
+
+<style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(34px, 5.2vw, 80px);
+  }
+
+  .contact__info {
+    position: sticky;
+    top: calc(var(--header-h) + 36px);
+  }
+
+  .contact__title {
+    margin-top: 20px;
+  }
+
+  .contact__lead {
+    margin-top: 22px;
+  }
+
+  .channels {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: clamp(28px, 3.4vw, 42px);
+  }
+
+  .channel {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(252, 248, 241, 0.8);
+    transition:
+      border-color 0.35s,
+      background-color 0.35s,
+      box-shadow 0.35s var(--ease),
+      transform 0.35s var(--ease);
+  }
+
+  .channel:not(.channel--empty):hover {
+    border-color: rgba(174, 40, 51, 0.25);
+    background: rgba(255, 252, 246, 0.96);
+    box-shadow: 0 24px 46px -36px rgba(36, 26, 23, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .channel--empty {
+    border-style: dashed;
+    background: rgba(252, 248, 241, 0.46);
+  }
+
+  .channel__icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(174, 40, 51, 0.085);
+    color: var(--red);
+  }
+
+  .channel--empty .channel__icon {
+    background: rgba(36, 26, 23, 0.055);
+    color: var(--ink-soft);
+  }
+
+  .channel__body {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .channel__qr {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px 7px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fffdf8;
+    box-shadow: 0 16px 30px -24px rgba(36, 26, 23, 0.45);
+  }
+
+  .channel__qr img {
+    display: block;
+    width: 128px;
+    height: 128px;
+    border-radius: 7px;
+    object-fit: contain;
+  }
+
+  .channel__qr span {
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .channel__label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--ink-mute);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+  }
+
+  .channel__label small {
+    font-family: var(--latin);
+    font-size: 0.86rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    opacity: 0.75;
+  }
+
+  .channel__value {
+    margin-top: 2px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.12rem, 1.5vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    transition: color 0.25s;
+  }
+
+  a.channel__value:hover {
+    color: var(--red);
+  }
+
+  .channel__value.is-placeholder {
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+
+  .channel__hint {
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.8;
+  }
+
+  .contact__tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact__tip :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--red);
+    opacity: 0.85;
+  }
+
+  .contact__tip p {
+    color: var(--ink-soft);
+    font-size: 0.87rem;
+    line-height: 1.9;
+  }
+
+  /* ============ 表单 ============ */
+  .form-card {
+    padding: clamp(24px, 3.4vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: clamp(24px, 2.6vw, 32px);
+    background: rgba(255, 252, 246, 0.9);
+    box-shadow: 0 38px 76px -54px rgba(36, 26, 23, 0.45);
+  }
+
+  .form-card__head .pill {
+    margin-bottom: 18px;
+  }
+
+  .form-card__title {
+    font-family: var(--serif);
+    font-size: clamp(1.65rem, 2.5vw, 2.12rem);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .form-card__head > p {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 26px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    border: 0;
+    padding: 0;
+  }
+
+  .field label,
+  .field legend {
+    padding: 0;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+  }
+
+  .field label span,
+  .field legend span {
+    color: var(--red);
+  }
+
+  .field label small {
+    margin-left: 4px;
+    color: var(--ink-mute);
+    font-size: 0.76rem;
+    font-weight: 400;
+  }
+
+  .field input[type='text'],
+  .field input[type='tel'],
+  .field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    background: rgba(248, 242, 232, 0.55);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    transition:
+      border-color 0.25s,
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .field textarea {
+    min-height: 122px;
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--ink-mute);
+    opacity: 0.82;
+    font-size: 0.9rem;
+  }
+
+  .field input[type='text']:focus,
+  .field input[type='tel']:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    background: #fffdf9;
+    box-shadow: 0 0 0 3px rgba(174, 40, 51, 0.11);
+  }
+
+  .field--topics {
+    margin: 0;
+  }
+
+  .topic-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .topic-option {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+
+  .topic-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .topic-option span {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(248, 242, 232, 0.45);
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    letter-spacing: 0.015em;
+    transition:
+      color 0.25s,
+      background-color 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .topic-option span:hover {
+    border-color: var(--red);
+    color: var(--red-deep);
+  }
+
+  .topic-option input:checked + span {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .topic-option input:focus-visible + span {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    line-height: 1.75;
+    cursor: pointer;
+  }
+
+  .consent input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .consent__box {
+    display: inline-flex;
+    width: 19px;
+    height: 19px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: rgba(248, 242, 232, 0.55);
+    color: transparent;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  .consent input:checked + .consent__box {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--cream);
+  }
+
+  .consent input:focus-visible + .consent__box {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .form-submit {
+    margin-top: 2px;
+    min-height: 56px;
+  }
+
+  .form-submit:disabled {
+    cursor: wait;
+    opacity: 0.72;
+    transform: none;
+  }
+
+  .form-card__privacy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--ink-mute);
+    font-size: 0.78rem;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .form-card__privacy :global(svg) {
+    flex: none;
+    color: var(--gold);
+  }
+
+  .hp {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  /* ============ 提交反馈 ============ */
+  .form-status {
+    margin-top: 22px;
+    padding: 20px 22px 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(248, 242, 232, 0.72);
+  }
+
+  .form-status:focus {
+    outline: none;
+  }
+
+  .form-status--success {
+    border-color: rgba(64, 117, 83, 0.3);
+    background: rgba(64, 117, 83, 0.075);
+  }
+
+  .form-status--error {
+    border-color: rgba(174, 40, 51, 0.32);
+    background: rgba(174, 40, 51, 0.065);
+  }
+
+  .form-status--preview {
+    border-color: rgba(176, 132, 66, 0.36);
+    background: rgba(176, 132, 66, 0.085);
+  }
+
+  .form-status__title {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+
+  .form-status__text {
+    margin-top: 5px;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.88;
+  }
+
+  .form-status__summary {
+    margin: 14px 0 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 253, 249, 0.8);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .form-status__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  @media (max-width: 1120px) {
+    .channel--wechat {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .channel--wechat .channel__qr {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      margin-top: 2px;
+      padding: 10px 12px;
+    }
+
+    .channel--wechat .channel__qr img {
+      width: 116px;
+      height: 116px;
+    }
+
+    .channel--wechat .channel__qr span {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact__info {
+      position: static;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .form-card {
+      padding: 22px 18px 24px;
+      border-radius: 24px;
+    }
+
+    .channel {
+      padding: 17px 16px;
+      gap: 13px;
+    }
+
+    .channel__icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    .topic-option span {
+      font-size: 0.81rem;
+      padding: 7px 12px;
+    }
+
+    .form-status {
+      padding: 17px 16px 18px;
+    }
+  }
+</style>

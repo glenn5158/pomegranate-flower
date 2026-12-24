@@ -1,0 +1,429 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, telHref, mailHref, placeholders } from '../config/site';
+
+const year = new Date().getFullYear();
+
+const trademarkLinks = [
+  { label: '商标检索与注册申请', href: '/services/#trademark-registration' },
+  { label: '变更 · 续展 · 转让 · 许可', href: '/services/#trademark-maintenance' },
+  { label: '驳回复审 · 异议答辩', href: '/services/#trademark-disputes' },
+  { label: '商标监测与品牌保护', href: '/services/#trademark-protection' },
+];
+
+const copyrightLinks = [
+  { label: '作品著作权登记', href: '/services/#copyright-works' },
+  { label: '计算机软件著作权登记', href: '/services/#copyright-software' },
+  { label: '版权后续服务与保护', href: '/services/#copyright-more' },
+];
+
+const aboutLinks = [
+  { label: '办理指南', href: '/guides/' },
+  { label: '关于我们', href: '/about/' },
+  { label: '联系我们', href: '/contact/' },
+];
+
+const hasWechatQr = Boolean(site.contact.wechatQr);
+const contacts = [
+  {
+    label: '咨询电话',
+    icon: 'phone' as const,
+    value: site.contact.phone || placeholders.phone,
+    href: telHref(),
+    isPlaceholder: !site.contact.phone,
+    qr: '',
+  },
+  {
+    label: '顾问微信',
+    icon: 'wechat' as const,
+    value: site.contact.wechat || (hasWechatQr ? '扫码添加顾问微信' : placeholders.wechat),
+    href: '',
+    isPlaceholder: !site.contact.wechat && !hasWechatQr,
+    qr: hasWechatQr ? site.contact.wechatQr : '',
+  },
+  {
+    label: '电子邮箱',
+    icon: 'mail' as const,
+    value: site.contact.email || placeholders.email,
+    href: mailHref(),
+    isPlaceholder: !site.contact.email,
+    qr: '',
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-watermark" aria-hidden="true">石榴花</div>
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand__link" aria-label={`${site.shortName} 首页`}>
+          <Logo inverse />
+        </a>
+        <p class="footer-brand__desc">
+          专注商标与版权，把复杂的规则讲明白，把关键的节点管到位。愿每一份用心的创造，都结出饱满的果实。
+        </p>
+        <span class="pill pill--light footer-brand__pill">
+          <span class="dot"></span>
+          {site.city}
+        </span>
+      </div>
+
+      <nav class="footer-col" aria-label="商标服务">
+        <h2 class="footer-title">商标服务</h2>
+        <ul class="footer-links">
+          {trademarkLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="版权服务与网站导航">
+        <h2 class="footer-title">版权服务</h2>
+        <ul class="footer-links">
+          {copyrightLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+        <h2 class="footer-title footer-title--second">了解我们</h2>
+        <ul class="footer-links">
+          {aboutLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer-contact" aria-label="联系方式">
+        <h2 class="footer-title">联系我们</h2>
+        <ul class="contact-list">
+          {
+            contacts.map((item) => (
+              <li class:list={['contact-item', { 'contact-item--wechat': item.qr }]}>
+                <span class="contact-item__icon">
+                  <Icon name={item.icon} size={19} />
+                </span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label">{item.label}</span>
+                  {item.href ? (
+                    <a class="contact-item__value" href={item.href}>{item.value}</a>
+                  ) : (
+                    <span class:list={['contact-item__value', { 'is-placeholder': item.isPlaceholder }]}>{item.value}</span>
+                  )}
+                </span>
+                {item.qr && (
+                  <a class="contact-item__qr" href="/contact/#wechat" aria-label="查看顾问微信二维码">
+                    <img src={item.qr} alt="石榴花知识产权顾问微信二维码" width="68" height="68" loading="lazy" />
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+        {
+          site.contact.address && (
+            <p class="footer-address">
+              <Icon name="pin" size={17} />
+              <span>{site.contact.address}</span>
+            </p>
+          )
+        }
+      </div>
+    </div>
+
+    <p class="footer-disclaimer">
+      本网站内容为一般性知识产权科普，不构成针对具体案件的法律意见。具体业务要求、期限与费用，以国家知识产权局、中国版权保护中心等主管部门最新规定、官方通知及双方签署的委托合同为准。
+    </p>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.name} 版权所有</p>
+      <div class="footer-bottom__meta">
+        <span>商标 · 版权 · 品牌保护</span>
+        {site.icp && <span>{site.icp}</span>}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #1a1210;
+    background-image:
+      radial-gradient(60% 90% at 0% 100%, rgba(174, 40, 51, 0.22) 0%, rgba(26, 18, 16, 0) 60%),
+      var(--noise-light);
+    background-size: auto, 180px 180px;
+    background-blend-mode: normal, soft-light;
+    color: var(--cream-soft);
+  }
+
+  .footer-watermark {
+    position: absolute;
+    right: -1vw;
+    bottom: -2.2rem;
+    z-index: -1;
+    font-family: var(--serif);
+    font-size: clamp(7rem, 18vw, 16rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: rgba(255, 247, 234, 0.028);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .footer-inner {
+    padding-top: clamp(60px, 7vw, 96px);
+    padding-bottom: 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.82fr) minmax(0, 0.92fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 4vw, 64px);
+    padding-bottom: clamp(42px, 5vw, 64px);
+  }
+
+  .footer-brand__link {
+    display: inline-flex;
+  }
+
+  .footer-brand__desc {
+    max-width: 22em;
+    margin-top: 24px;
+    color: rgba(255, 247, 234, 0.62);
+    font-size: 0.92rem;
+    line-height: 1.95;
+  }
+
+  .footer-brand__pill {
+    margin-top: 24px;
+    color: var(--gold-soft);
+  }
+
+  .footer-title {
+    margin-bottom: 20px;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-title--second {
+    margin-top: 32px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .footer-links a {
+    color: rgba(255, 247, 234, 0.6);
+    font-size: 0.89rem;
+    line-height: 1.65;
+    transition:
+      color 0.25s,
+      transform 0.3s var(--ease);
+  }
+
+  .footer-links a:hover {
+    color: var(--gold-soft);
+    transform: translateX(3px);
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .contact-item__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border: 1px solid rgba(217, 181, 124, 0.28);
+    border-radius: 50%;
+    color: var(--gold-soft);
+  }
+
+  .contact-item__body {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .contact-item__label {
+    color: rgba(255, 247, 234, 0.62);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+  }
+
+  .contact-item__value {
+    color: var(--cream);
+    font-size: 0.96rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    transition: color 0.25s;
+  }
+
+  a.contact-item__value:hover {
+    color: var(--gold-soft);
+  }
+
+  .contact-item__value.is-placeholder {
+    color: rgba(255, 247, 234, 0.62);
+    font-weight: 400;
+  }
+
+  .contact-item--wechat .contact-item__body {
+    flex: 1;
+  }
+
+  .contact-item__qr {
+    display: block;
+    width: 68px;
+    height: 68px;
+    flex: none;
+    margin-left: auto;
+    padding: 4px;
+    border-radius: 10px;
+    background: #fffdf8;
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .contact-item__qr:hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  .contact-item__qr img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    object-fit: contain;
+  }
+
+  .footer-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    color: rgba(255, 247, 234, 0.62);
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+
+  .footer-address :global(svg) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--gold-soft);
+  }
+
+  .footer-disclaimer {
+    max-width: 92em;
+    padding-top: 26px;
+    border-top: 1px solid var(--line-light);
+    color: rgba(255, 247, 234, 0.58);
+    font-size: 0.76rem;
+    line-height: 1.9;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-top: 24px;
+    color: rgba(255, 247, 234, 0.58);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-bottom__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  @media (max-width: 1080px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+      gap: 40px;
+    }
+
+    .footer-contact {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 8px 32px;
+      padding-top: 30px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .footer-contact .footer-title {
+      margin-bottom: 0;
+    }
+
+    .footer-contact .contact-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 14px 36px;
+    }
+
+    .footer-address {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 28px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-contact {
+      display: block;
+      grid-column: 1 / -1;
+    }
+
+    .footer-contact .footer-title {
+      margin-bottom: 20px;
+    }
+
+    .footer-contact .contact-list {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+      grid-column: auto;
+    }
+  }
+</style>

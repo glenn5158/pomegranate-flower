@@ -1,0 +1,496 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+
+const beliefs = [
+  {
+    no: '01',
+    title: '专业，是把风险说在前面',
+    desc: '商标和版权没有“稳赚不赔”的申请。检索结果如何、驳回风险在哪、需要多长时间、费用由什么构成，我们会在开始之前尽量说清楚，让您做明白的选择。',
+  },
+  {
+    no: '02',
+    title: '透明，是知道每一步在哪',
+    desc: '申请递交之后，受理、审查、公告、核准分别意味着什么；需要您配合什么、下一步可能发生什么，我们用听得懂的话解释清楚，不让您在等待中干着急。',
+  },
+  {
+    no: '03',
+    title: '长期，是把权利管到底',
+    desc: '拿到证书只是开始。续展、变更、规范使用、证据留存，都是品牌和作品长期价值的组成部分。我们希望成为那个您可以一直问、放心托付的本地顾问。',
+  },
+];
+
+const facts = [
+  { label: '公司全称', value: site.name },
+  { label: '所在城市', value: '河北 · 石家庄' },
+  { label: '专注领域', value: '商标 · 版权' },
+  { label: '业务范围', value: '商标全周期服务 · 版权登记与保护' },
+];
+---
+
+<BaseLayout
+  title="关于我们"
+  description="石家庄石榴花知识产权服务有限公司，立足石家庄，专注商标与版权服务。了解我们的品牌故事、服务理念与业务范围。"
+>
+  <div class="about-page">
+    <PageHero
+      eyebrow="关于我们 · About"
+      title="扎根石家庄，"
+      highlight="守护每一份创造。"
+      lead="石家庄石榴花知识产权服务有限公司，专注商标与版权服务。我们相信，专业的价值不仅在于把事办成，更在于让客户在每一个节点都清楚：现在到哪了、接下来做什么、可能遇到什么。"
+      current="关于我们"
+      glyph="榴"
+    />
+
+    <!-- ============ 品牌故事 ============ -->
+    <section class="story section" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__visual" data-reveal>
+          <div class="story__poster">
+            <span class="story__wm" aria-hidden="true">榴</span>
+            <div class="story__poster-top">
+              <span class="pill pill--light">我们的名字</span>
+              <span class="story__poster-en latin">Pomegranate</span>
+            </div>
+            <div class="story__poster-main">
+              <p class="story__poster-quote">每一粒籽，<br />都饱含可能。</p>
+              <p class="story__poster-sub">每一份创造，都值得被认真守护。</p>
+            </div>
+            <div class="story__poster-foot">
+              <span class="story__poster-city">河北 · 石家庄</span>
+              <span class="story__seal" aria-hidden="true"><span>石榴</span><span>花印</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story__copy" data-reveal style="--reveal-delay: 120ms">
+          <p class="eyebrow">我们的故事 · Our Story</p>
+          <h2 class="section-title story__title" id="story-title">为什么叫<br /><span class="red-em">「石榴花」</span>？</h2>
+          <div class="story__text">
+            <p>
+              石榴，是中国人熟悉又喜爱的果实。花开时热烈明亮，结果时籽粒饱满、紧紧相依——这正是我们对品牌与创造的理解：每一枚商标、每一件作品，都从一粒小小的种子开始，经过用心浇灌，才长成有价值、可传承的资产。
+            </p>
+            <p>
+              石家庄石榴花知识产权服务有限公司，立足石家庄，专注<strong>商标</strong>与<strong>版权</strong>两大主营业务。我们围绕商标的申请、维护、争议与保护，以及作品和计算机软件著作权的登记与后续管理，为本地创业者与中小企业提供清晰、务实、可执行的服务方案。
+            </p>
+            <p>
+              我们不做天花乱坠的承诺。比起“包过”“最快”，我们更愿意把规则讲清楚、把风险说在前头、把每一个流程节点做扎实。因为信任这件事，从来不是靠口号赢来的。
+            </p>
+          </div>
+
+          <dl class="facts">
+            {
+              facts.map((fact) => (
+                <div class="fact">
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 我们怎么做事 ============ -->
+    <section class="beliefs section" aria-labelledby="beliefs-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="eyebrow">我们怎么做事 · How We Work</p>
+            <h2 class="section-title section-head__title" id="beliefs-title">
+              把话说在前头，<br />把事做在<span class="red-em">实处</span>。
+            </h2>
+          </div>
+          <div class="section-head__aside" data-reveal style="--reveal-delay: 120ms">
+            <p class="section-lead">
+              商标和版权服务，客户买的不是一句承诺，而是对过程的把握、对风险的知情，以及遇到问题时有人及时回应。这是我们理解的专业。
+            </p>
+          </div>
+        </div>
+
+        <div class="beliefs__grid">
+          {
+            beliefs.map((belief, i) => (
+              <article class="belief" data-reveal style={`--reveal-delay:${i * 100}ms`}>
+                <span class="belief__no latin" aria-hidden="true">{belief.no}</span>
+                <h3>{belief.title}</h3>
+                <p>{belief.desc}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="beliefs__bottom" data-reveal>
+          <div class="beliefs__quote">
+            <Icon name="quote" size={32} />
+            <p>愿每一份用心的创造，<br />都结出饱满的果实。</p>
+          </div>
+          <a href="/services/" class="btn btn--ghost">
+            了解我们的服务
+            <Icon name="arrow-up-right" size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand
+      line1="聊聊品牌或作品？"
+      line2="我们在这儿。"
+      lead="不管是一个刚想好的名字，还是一件即将发布的作品，都欢迎先来沟通。把情况说清楚，再决定下一步。"
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  /* ============ 品牌故事 ============ */
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 96px);
+  }
+
+  .story__visual {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .story__poster {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: min(100%, 480px);
+    aspect-ratio: 4 / 4.55;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: clamp(26px, 3.2vw, 42px);
+    border-radius: clamp(24px, 2.6vw, 34px);
+    background-color: #8e1d29;
+    background-image:
+      radial-gradient(90% 80% at 94% 6%, rgba(255, 170, 120, 0.38) 0%, rgba(142, 29, 41, 0) 56%),
+      radial-gradient(70% 70% at 4% 100%, rgba(100, 18, 29, 0.55) 0%, rgba(100, 18, 29, 0) 65%),
+      linear-gradient(155deg, #a52632 0%, #871a27 58%, #6a101b 100%),
+      var(--noise-light);
+    background-size: auto, auto, auto, 180px 180px;
+    background-blend-mode: normal, normal, normal, soft-light;
+    box-shadow: 0 38px 70px -42px rgba(100, 18, 29, 0.72);
+    color: var(--cream);
+  }
+
+  .story__poster::before,
+  .story__poster::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .story__poster::before {
+    top: -24%;
+    right: -28%;
+    width: 78%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 247, 234, 0.2);
+  }
+
+  .story__poster::after {
+    top: -10%;
+    right: -12%;
+    width: 56%;
+    aspect-ratio: 1;
+    border: 1px dashed rgba(217, 181, 124, 0.42);
+  }
+
+  .story__wm {
+    position: absolute;
+    right: -0.04em;
+    bottom: -0.28em;
+    z-index: -1;
+    color: rgba(255, 247, 234, 0.07);
+    font-family: var(--serif);
+    font-size: clamp(14rem, 24vw, 21rem);
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .story__poster-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .story__poster-en {
+    color: rgba(255, 247, 234, 0.82);
+    font-size: 1.16rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+
+  .story__poster-main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .story__poster-quote {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+
+  .story__poster-sub {
+    margin-top: 18px;
+    color: rgba(255, 247, 234, 0.72);
+    font-size: 0.93rem;
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+  }
+
+  .story__poster-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .story__poster-city {
+    color: rgba(255, 247, 234, 0.82);
+    font-size: 0.83rem;
+    letter-spacing: 0.14em;
+  }
+
+  .story__seal {
+    display: grid;
+    width: 60px;
+    height: 60px;
+    grid-template-columns: repeat(2, 1fr);
+    place-content: center;
+    padding: 6px;
+    border-radius: 6px;
+    background: var(--cream);
+    box-shadow:
+      inset 0 0 0 1.5px var(--cream),
+      inset 0 0 0 2.5px rgba(127, 24, 36, 0.55);
+    color: var(--red-deep);
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.16;
+    text-align: center;
+    transform: rotate(4deg);
+  }
+
+  .story__copy {
+    max-width: 620px;
+  }
+
+  .story__title {
+    margin-top: 20px;
+  }
+
+  .story__text {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 26px;
+  }
+
+  .story__text p {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 2;
+  }
+
+  .story__text p:first-child {
+    color: var(--ink);
+    font-size: 1.03rem;
+  }
+
+  .story__text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 28px;
+    margin-top: 34px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .fact dt {
+    color: var(--ink-mute);
+    font-size: 0.74rem;
+    letter-spacing: 0.15em;
+    line-height: 1.6;
+  }
+
+  .fact dd {
+    margin-top: 4px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: 0.015em;
+  }
+
+  /* ============ 我们怎么做事 ============ */
+  .beliefs {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--paper-soft);
+  }
+
+  .beliefs__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3.4vw, 48px);
+  }
+
+  .belief {
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .belief__no {
+    display: block;
+    color: var(--red);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1;
+    opacity: 0.7;
+  }
+
+  .belief h3 {
+    margin-top: 18px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 1.55vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+  }
+
+  .belief p {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.98;
+  }
+
+  .beliefs__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px 32px;
+    margin-top: clamp(38px, 5vw, 62px);
+    padding-top: clamp(26px, 3.2vw, 38px);
+    border-top: 1px solid var(--line);
+  }
+
+  .beliefs__quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .beliefs__quote :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--red);
+    opacity: 0.8;
+  }
+
+  .beliefs__quote p {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.18rem, 1.75vw, 1.46rem);
+    font-weight: 700;
+    line-height: 1.8;
+    letter-spacing: 0.025em;
+  }
+
+  @media (max-width: 900px) {
+    .story__grid {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+
+    .story__visual {
+      justify-content: center;
+    }
+
+    .story__poster {
+      width: min(100%, 440px);
+      aspect-ratio: 4 / 3.9;
+    }
+
+    .story__copy {
+      max-width: none;
+    }
+
+    .beliefs__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .belief {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 4px 14px;
+    }
+
+    .belief__no {
+      grid-row: span 2;
+      padding-top: 4px;
+      font-size: 1.65rem;
+    }
+
+    .belief h3 {
+      margin-top: 0;
+    }
+
+    .belief p {
+      grid-column: 2;
+      margin-top: 4px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .story__poster {
+      aspect-ratio: 4 / 4.35;
+      padding: 24px;
+    }
+
+    .story__poster-quote {
+      font-size: 2.18rem;
+    }
+
+    .facts {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .beliefs__bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
