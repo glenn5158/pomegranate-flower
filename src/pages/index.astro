@@ -4,7 +4,7 @@ import PomegranateArt from '../components/PomegranateArt.astro';
 import Icon from '../components/Icon.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site } from '../config/site';
+import { site, withBase } from '../config/site';
 import { faqs } from '../data/faqs';
 
 const tickerItems = [
@@ -199,11 +199,11 @@ const faqSchema = {
           {site.name}，专注<strong>商标</strong>与<strong>版权</strong>服务。从一次申请前检索、一件作品的登记，到商标的续展与保护，我们把复杂的规则讲明白，把关键的节点管到位。
         </p>
         <div class="hero__actions">
-          <a href="/contact/" class="btn btn--primary">
+          <a href={withBase('/contact/')} class="btn btn--primary">
             预约商标 / 版权咨询
             <Icon name="arrow-up-right" size={18} />
           </a>
-          <a href="/services/" class="btn btn--ghost">
+          <a href={withBase('/services/')} class="btn btn--ghost">
             查看服务内容
             <Icon name="arrow-right" size={18} />
           </a>
@@ -295,7 +295,7 @@ const faqSchema = {
           <p class="section-lead">
             以商标和版权为两大主业：商标覆盖从申请到保护的全周期，版权覆盖作品与软件著作权的登记及后续管理。
           </p>
-          <a href="/services/" class="text-link">查看全部服务 <Icon name="arrow-right" size={16} /></a>
+          <a href={withBase('/services/')} class="text-link">查看全部服务 <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
 
@@ -317,7 +317,7 @@ const faqSchema = {
               <li>申请材料整理、递交与进度跟踪</li>
             </ul>
           </div>
-          <a href="/services/#trademark-registration" class="svc__link" aria-label="了解商标注册申请服务">
+          <a href={withBase('/services/#trademark-registration')} class="svc__link" aria-label="了解商标注册申请服务">
             了解服务
             <span class="svc__arrow"><Icon name="arrow-up-right" size={18} /></span>
           </a>
@@ -340,7 +340,7 @@ const faqSchema = {
               <li>登记材料整理与流程跟进</li>
             </ul>
           </div>
-          <a href="/services/#copyright-works" class="svc__link" aria-label="了解版权登记服务">
+          <a href={withBase('/services/#copyright-works')} class="svc__link" aria-label="了解版权登记服务">
             了解服务
             <span class="svc__arrow"><Icon name="arrow-up-right" size={18} /></span>
           </a>
@@ -358,7 +358,7 @@ const faqSchema = {
                 <h3 class="svc__title">{item.title}</h3>
                 <p class="svc__desc">{item.desc}</p>
               </div>
-              <a href={item.href} class="svc__link" aria-label={`了解${item.title}服务`}>
+              <a href={withBase(item.href)} class="svc__link" aria-label={`了解${item.title}服务`}>
                 了解服务
                 <span class="svc__arrow"><Icon name="arrow-up-right" size={17} /></span>
               </a>
@@ -389,7 +389,7 @@ const faqSchema = {
             顺利情况下，从提交申请到核准注册通常需要数月时间。若遇补正、驳回或异议，周期会相应延长。审查周期与结果以国家知识产权局实际通知为准。
           </p>
         </div>
-        <a href="/guides/#materials" class="text-link process__more">
+        <a href={withBase('/guides/#materials')} class="text-link process__more">
           办理前要准备什么 <Icon name="arrow-right" size={16} />
         </a>
       </div>
@@ -461,7 +461,7 @@ const faqSchema = {
           <p class="section-lead">
             商标和版权没有想象中神秘，但确实有不少细节。这几篇指南，帮你在做决定之前先把关键问题想清楚。
           </p>
-          <a href="/guides/" class="text-link">阅读更多办理指南 <Icon name="arrow-right" size={16} /></a>
+          <a href={withBase('/guides/')} class="text-link">阅读更多办理指南 <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
 
@@ -469,7 +469,7 @@ const faqSchema = {
         {
           guides.map((guide, i) => (
             <article class="guide-card" data-reveal style={`--reveal-delay:${i * 80}ms`}>
-              <a href={guide.href} class="guide-card__link" aria-label={`阅读指南：${guide.title}`}>
+              <a href={withBase(guide.href)} class="guide-card__link" aria-label={`阅读指南：${guide.title}`}>
                 <div class={`guide-card__visual guide-card__visual--${guide.tone}`} aria-hidden="true">
                   <span class="guide-card__no latin">{guide.no}</span>
                   <span class="guide-card__glyph">{guide.glyph}</span>
@@ -499,7 +499,7 @@ const faqSchema = {
         <p class="section-lead">
           我们把客户最常问的问题整理在这里。如果没找到答案，欢迎直接联系我们，把情况说一说。
         </p>
-        <a href="/guides/#faq" class="text-link home-faq__all">查看全部问答 <Icon name="arrow-right" size={16} /></a>
+        <a href={withBase('/guides/#faq')} class="text-link home-faq__all">查看全部问答 <Icon name="arrow-right" size={16} /></a>
       </div>
       <div class="home-faq__list" data-reveal style="--reveal-delay:120ms">
         <FaqList limit={homeFaqCount} />

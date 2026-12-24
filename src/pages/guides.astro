@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { faqs } from '../data/faqs';
+import { withBase } from '../config/site';
 
 const toc = [
   { href: '#before-filing', no: '01', label: '注册前的 5 件事' },
@@ -150,7 +151,7 @@ const faqSchema = {
           <div class="aside-card">
             <span class="aside-card__label">需要帮忙？</span>
             <p>不确定自己该办哪一项，或者已经收到了官方通知？把情况告诉我们。</p>
-            <a href="/contact/" class="btn btn--primary btn--sm">
+            <a href={withBase('/contact/')} class="btn btn--primary btn--sm">
               预约咨询
               <Icon name="arrow-up-right" size={16} />
             </a>

@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../config/site';
+
 interface Props {
   eyebrow: string;
   title: string;
@@ -25,7 +27,7 @@ const { eyebrow, title, highlight, lead, current, glyph = '榴' } = Astro.props;
     </div>
     <div class="page-hero__inner">
       <nav class="page-hero__crumbs" aria-label="面包屑导航">
-        <a href="/">首页</a>
+        <a href={withBase('/')}>首页</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{current}</span>
       </nav>

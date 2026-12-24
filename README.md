@@ -37,6 +37,25 @@ pnpm preview   # 预览构建产物
 
 `dist/` 是纯静态文件，可直接部署到任意静态托管或国内服务器。
 
+## 部署到 GitHub Pages（已配置）
+
+仓库已内置 GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)，推送到 `main` 或手动触发后自动构建并部署到 GitHub Pages：
+
+**https://glenn5158.github.io/pomegranate-flower/**
+
+首次启用：
+
+1. 确认仓库为 **Public**（GitHub Free 的 Private 仓库不支持 Pages），或账户为 Pro/Team。
+2. 打开仓库 **Settings → Pages → Build and deployment**，将 **Source** 选为 **GitHub Actions**。工作流中的 `configure-pages` 也会尝试自动开启。
+3. 打开仓库 **Actions** 查看 `Deploy to GitHub Pages` 运行结果；完成后访问上面的地址。若工作流在 Pages 未开启时失败，完成第 2 步后在 Actions 中点击 **Re-run jobs** 即可。
+
+说明：
+
+- `astro.config.mjs` 会根据 `PUBLIC_SITE_URL` 的路径自动设置 Astro `base`：工作流默认设置为 `https://glenn5158.github.io/pomegranate-flower`，因此站点部署在 `/pomegranate-flower/` 子路径，所有站内链接、CSS/JS、字体、二维码、favicon、canonical 和 sitemap 都会自动带前缀。本地未设置 `PUBLIC_SITE_URL` 时仍使用根路径 `/` 预览。
+- 工作流从仓库 **Settings → Secrets and variables → Actions → Variables** 读取可选的 `PUBLIC_FORM_ENDPOINT`；如需改用独立域名或覆盖站点地址，添加 `PUBLIC_SITE_URL` 变量即可（见下文）。
+- 已包含 `public/.nojekyll`，避免下划线开头的 `_astro` 资源被 Jekyll 忽略。
+- GitHub Pages 只能托管静态文件：在线表单仍然需要外部接口（或暂时保留为复制摘要模式）；中国大陆访问 `github.io` 的稳定性和速度可能一般，正式面向本地客户建议使用国内静态托管 + 已备案域名。
+
 ## 上线前必须完成的事项
 
 ### 1. 核对联系方式与补充备案号
@@ -84,15 +103,16 @@ icp: '',                               // 例如 冀ICP备XXXXXXXX号-1；留空
 
 前端把任意 2xx 视为成功并重置表单。接口侧仍需自行处理防刷、留存期限与隐私合规；正式上线建议补充独立的《隐私政策》页面，并在表单同意项中链接过去。
 
-### 3. 配置正式域名（SEO 需要）
+### 3. 配置公开地址（SEO 与子路径）
 
-构建时设置 `PUBLIC_SITE_URL`（例如 `https://www.你的域名.cn`），将自动：
+构建时设置 `PUBLIC_SITE_URL`（站点完整公开地址），将自动：
 
+- 按地址中的路径设置部署前缀：`https://www.你的域名.cn` → 根路径 `/`；`https://user.github.io/repo` → 子路径 `/repo/`；
 - 输出每页 `<link rel="canonical">` 与 `og:url`；
 - 生成 `dist/sitemap.xml`；
 - 向 `dist/robots.txt` 追加 `Sitemap:` 地址。
 
-未设置时不会生成 sitemap，也不会输出 canonical，避免把 localhost 写入页面。
+未设置时不会生成 sitemap，也不会输出 canonical，避免把 localhost 写入页面；本地 `pnpm dev` / `pnpm build` 默认使用根路径。
 
 PowerShell 示例：
 
@@ -132,10 +152,13 @@ pnpm build
 
 ```text
 .
+├─ .github/workflows/deploy.yml   # GitHub Pages 自动部署
 ├─ public/
+│  ├─ .nojekyll
 │  ├─ favicon.svg
 │  ├─ og.png
-│  └─ robots.txt
+│  ├─ robots.txt
+│  └─ wechat-qr.png
 ├─ scripts/
 │  └─ postbuild.mjs        # 配置域名后生成 sitemap、更新 robots
 ├─ src/

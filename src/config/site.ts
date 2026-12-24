@@ -2,6 +2,30 @@
  * 站点信息集中配置。
  * 正式上线前，请重点核对 `contact` 与 `icp` 字段。
  */
+
+/**
+ * 站点部署路径：
+ * - 根路径部署 / 绑定独立域名：`/`
+ * - GitHub Pages 项目页：`/pomegranate-flower/`
+ * 由 astro.config.mjs 根据 PUBLIC_SITE_URL 的路径自动推导。
+ */
+const rawBase = import.meta.env.BASE_URL || '/';
+export const basePath = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+/** 给站内绝对路径加上部署前缀；外链、tel:/mailto:、纯锚点原样返回。 */
+export function withBase(path: string): string {
+  if (!path) return basePath;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(path)) return path;
+  const clean = path.replace(/^\/+/, '');
+  return clean ? `${basePath}${clean}` : basePath;
+}
+
+/** 去掉部署前缀，得到站内逻辑路径（用于导航高亮、canonical 等）。 */
+export function stripBase(pathname: string): string {
+  const path = basePath === '/' ? pathname : pathname.startsWith(basePath) ? pathname.slice(basePath.length - 1) : pathname;
+  return path.startsWith('/') ? path : `/${path}`;
+}
+
 export const site = {
   name: '石家庄石榴花知识产权服务有限公司',
   shortName: '石榴花知识产权',
@@ -42,11 +66,11 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { label: '首页', href: '/', match: '/' },
-  { label: '商标与版权服务', href: '/services/', match: '/services' },
-  { label: '办理指南', href: '/guides/', match: '/guides' },
-  { label: '关于我们', href: '/about/', match: '/about' },
-  { label: '联系我们', href: '/contact/', match: '/contact' },
+  { label: '首页', href: withBase('/'), match: '/' },
+  { label: '商标与版权服务', href: withBase('/services/'), match: '/services' },
+  { label: '办理指南', href: withBase('/guides/'), match: '/guides' },
+  { label: '关于我们', href: withBase('/about/'), match: '/about' },
+  { label: '联系我们', href: withBase('/contact/'), match: '/contact' },
 ];
 
 export const telHref = () => {

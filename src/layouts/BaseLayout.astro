@@ -5,7 +5,7 @@ import '@fontsource-variable/cormorant-garamond';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../config/site';
+import { site, withBase, stripBase } from '../config/site';
 
 interface Props {
   title?: string;
@@ -17,8 +17,8 @@ interface Props {
 const { title, description = site.description, jsonLd } = Astro.props;
 
 const pageTitle = title ? `${title}｜${site.shortName}` : `${site.name}｜商标与版权服务`;
-const canonical = site.url ? new URL(Astro.url.pathname, `${site.url}/`).href : undefined;
-const ogImage = site.url ? `${site.url}/og.png` : '/og.png';
+const canonical = site.url ? `${site.url}${stripBase(Astro.url.pathname)}` : undefined;
+const ogImage = site.url ? `${site.url}/og.png` : withBase('/og.png');
 
 const organization = {
   '@context': 'https://schema.org',
@@ -49,7 +49,7 @@ const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003
     <meta name="theme-color" content="#f8f2e8" />
     <meta name="format-detection" content="telephone=no" />
     {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />

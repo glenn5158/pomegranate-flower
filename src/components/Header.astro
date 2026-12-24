@@ -1,9 +1,10 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { navItems, site, telHref, mailHref, placeholders } from '../config/site';
+import { navItems, site, telHref, mailHref, placeholders, withBase, stripBase } from '../config/site';
 
-const path = Astro.url.pathname;
+// 去掉部署前缀后再判断当前栏目，兼容根路径与 GitHub Pages 子路径。
+const path = stripBase(Astro.url.pathname);
 const isActive = (item: (typeof navItems)[number]) =>
   item.match === '/' ? path === '/' : path.startsWith(item.match || item.href);
 
@@ -15,7 +16,7 @@ const mobileContacts = [
   {
     label: '微信',
     value: wechatText || placeholders.wechat,
-    href: !site.contact.wechat && site.contact.wechatQr ? '/contact/#wechat' : '',
+    href: !site.contact.wechat && site.contact.wechatQr ? withBase('/contact/#wechat') : '',
     isPlaceholder: !hasWechat,
   },
   {
@@ -29,7 +30,7 @@ const mobileContacts = [
 
 <header class="site-header" id="site-header" data-header>
   <div class="container header-inner">
-    <a href="/" class="header-brand" aria-label={`${site.shortName} 首页`}>
+    <a href={withBase('/')} class="header-brand" aria-label={`${site.shortName} 首页`}>
       <Logo />
     </a>
 
@@ -48,7 +49,7 @@ const mobileContacts = [
     </nav>
 
     <div class="header-actions">
-      <a href="/contact/" class="btn btn--primary btn--sm header-cta">
+      <a href={withBase('/contact/')} class="btn btn--primary btn--sm header-cta">
         预约咨询
         <Icon name="arrow-up-right" size={16} />
       </a>
@@ -88,7 +89,7 @@ const mobileContacts = [
     </nav>
 
     <div class="mobile-menu__foot">
-      <a href="/contact/" class="btn btn--primary btn--block" data-menu-link>
+      <a href={withBase('/contact/')} class="btn btn--primary btn--block" data-menu-link>
         预约咨询
         <Icon name="arrow-up-right" size={18} />
       </a>

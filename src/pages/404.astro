@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { withBase } from '../config/site';
 ---
 
 <BaseLayout title="页面未找到" description="您访问的页面不存在或已经移动。">
@@ -16,8 +17,8 @@ import Icon from '../components/Icon.astro';
         您访问的页面不存在或已经移动。不如从首页重新出发，或者看看我们的商标与版权服务。
       </p>
       <div class="notfound__actions">
-        <a href="/" class="btn btn--primary">返回首页 <Icon name="arrow-up-right" size={18} /></a>
-        <a href="/services/" class="btn btn--ghost">查看服务内容 <Icon name="arrow-right" size={18} /></a>
+        <a href={withBase('/')} class="btn btn--primary">返回首页 <Icon name="arrow-up-right" size={18} /></a>
+        <a href={withBase('/services/')} class="btn btn--ghost">查看服务内容 <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
   </section>

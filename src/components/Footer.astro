@@ -1,28 +1,31 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, telHref, mailHref, placeholders } from '../config/site';
+import { site, telHref, mailHref, placeholders, withBase } from '../config/site';
 
 const year = new Date().getFullYear();
 
-const trademarkLinks = [
+const localize = (items: { label: string; href: string }[]) =>
+  items.map((item) => ({ ...item, href: withBase(item.href) }));
+
+const trademarkLinks = localize([
   { label: '商标检索与注册申请', href: '/services/#trademark-registration' },
   { label: '变更 · 续展 · 转让 · 许可', href: '/services/#trademark-maintenance' },
   { label: '驳回复审 · 异议答辩', href: '/services/#trademark-disputes' },
   { label: '商标监测与品牌保护', href: '/services/#trademark-protection' },
-];
+]);
 
-const copyrightLinks = [
+const copyrightLinks = localize([
   { label: '作品著作权登记', href: '/services/#copyright-works' },
   { label: '计算机软件著作权登记', href: '/services/#copyright-software' },
   { label: '版权后续服务与保护', href: '/services/#copyright-more' },
-];
+]);
 
-const aboutLinks = [
+const aboutLinks = localize([
   { label: '办理指南', href: '/guides/' },
   { label: '关于我们', href: '/about/' },
   { label: '联系我们', href: '/contact/' },
-];
+]);
 
 const hasWechatQr = Boolean(site.contact.wechatQr);
 const contacts = [
@@ -40,7 +43,7 @@ const contacts = [
     value: site.contact.wechat || (hasWechatQr ? '扫码添加顾问微信' : placeholders.wechat),
     href: '',
     isPlaceholder: !site.contact.wechat && !hasWechatQr,
-    qr: hasWechatQr ? site.contact.wechatQr : '',
+    qr: hasWechatQr ? withBase(site.contact.wechatQr) : '',
   },
   {
     label: '电子邮箱',
@@ -58,7 +61,7 @@ const contacts = [
   <div class="container footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="footer-brand__link" aria-label={`${site.shortName} 首页`}>
+        <a href={withBase('/')} class="footer-brand__link" aria-label={`${site.shortName} 首页`}>
           <Logo inverse />
         </a>
         <p class="footer-brand__desc">
@@ -106,7 +109,7 @@ const contacts = [
                   )}
                 </span>
                 {item.qr && (
-                  <a class="contact-item__qr" href="/contact/#wechat" aria-label="查看顾问微信二维码">
+                  <a class="contact-item__qr" href={withBase('/contact/#wechat')} aria-label="查看顾问微信二维码">
                     <img src={item.qr} alt="石榴花知识产权顾问微信二维码" width="68" height="68" loading="lazy" />
                   </a>
                 )}

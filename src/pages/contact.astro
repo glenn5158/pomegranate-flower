@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { site, telHref, mailHref, placeholders } from '../config/site';
+import { site, telHref, mailHref, placeholders, withBase } from '../config/site';
 
 const hasWechatQr = Boolean(site.contact.wechatQr);
 
@@ -29,7 +29,7 @@ const channels = [
     hint: hasWechatQr
       ? '扫描二维码添加顾问微信，添加时请备注「商标咨询」或「版权咨询」。'
       : '添加时请备注「商标咨询」或「版权咨询」，方便我们及时通过。',
-    qr: site.contact.wechatQr,
+    qr: site.contact.wechatQr ? withBase(site.contact.wechatQr) : '',
   },
   {
     key: 'email',
