@@ -28,8 +28,8 @@ export function stripBase(pathname: string): string {
 
 export const site = {
   name: '石家庄石榴花知识产权服务有限公司',
-  shortName: '石榴花知识产权',
-  brandMark: '石榴花知识产权',
+  shortName: '山力叶知识产权',
+  brandMark: '山力叶知识产权',
   englishName: 'Pomegranate Flower Intellectual Property',
   city: '河北 · 石家庄',
   tagline: '商标 · 版权',
