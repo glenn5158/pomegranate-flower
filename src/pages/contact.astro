@@ -263,6 +263,39 @@ const topics = [
         `具体情况：${data.message || '（未填写）'}`,
       ].join('\n');
 
+    /** 组装飞书群自定义机器人的消息卡片。 */
+    const buildFeishuMessage = (data) => {
+      const when = new Date().toLocaleString('zh-CN', { hour12: false });
+      return {
+        msg_type: 'interactive',
+        card: {
+          config: { wide_screen_mode: true },
+          header: {
+            template: 'red',
+            title: { tag: 'plain_text', content: '官网新咨询 · 山力叶知识产权' },
+          },
+          elements: [
+            {
+              tag: 'div',
+              fields: [
+                { is_short: true, text: { tag: 'lark_md', content: `**称呼**\n${data.name}` } },
+                { is_short: true, text: { tag: 'lark_md', content: `**联系电话**\n${data.phone}` } },
+              ],
+            },
+            { tag: 'div', text: { tag: 'lark_md', content: `**咨询方向**\n${data.topic}` } },
+            {
+              tag: 'div',
+              text: { tag: 'lark_md', content: `**具体情况**\n${data.message || '（未填写）'}` },
+            },
+            {
+              tag: 'note',
+              elements: [{ tag: 'plain_text', content: `提交时间 ${when} · 来源 网站联系页` }],
+            },
+          ],
+        },
+      };
+    };
+
     const showPreview = (data) => {
       const summary = buildSummary(data);
       setStatus(
@@ -336,16 +369,16 @@ const topics = [
         const response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify(buildFeishuMessage(data)),
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        // 部分转发服务（如 FormSubmit）未激活或拒收时仍返回 2xx，需要读响应体判断。
-        const contentType = response.headers.get('content-type') || '';
-        if (contentType.includes('application/json')) {
-          const result = await response.json().catch(() => null);
-          if (result && (result.success === false || result.success === 'false')) {
-            throw new Error(result.message || 'endpoint rejected the submission');
-          }
+        // 飞书机器人一般也返回 200，成败要看响应体里的 code。
+        const result = await response.json().catch(() => null);
+        if (result && typeof result.code === 'number' && result.code !== 0) {
+          throw new Error(result.msg || `feishu code ${result.code}`);
+        }
+        if (result && (result.success === false || result.success === 'false')) {
+          throw new Error(result.message || 'endpoint rejected the submission');
         }
         form.reset();
         setStatus('success', '咨询已提交', '已收到您的信息，我们会尽快与您联系。');

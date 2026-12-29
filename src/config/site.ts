@@ -56,12 +56,13 @@ export const site = {
   icp: '',
 
   /**
-   * 咨询表单接收地址（POST JSON）。
+   * 咨询表单接收地址：飞书群自定义机器人 webhook（POST JSON）。
    * 优先读取 PUBLIC_FORM_ENDPOINT（本地 .env 或 GitHub 仓库变量），
-   * 未配置时回落到默认收件端点，避免部署后表单静默退化为演示模式。
+   * 未配置时回落到默认 webhook，避免部署后表单静默退化为演示模式。
    */
   formEndpoint:
-    import.meta.env.PUBLIC_FORM_ENDPOINT || 'https://formsubmit.co/ajax/1053305444@qq.com',
+    import.meta.env.PUBLIC_FORM_ENDPOINT ||
+    'https://open.feishu.cn/open-apis/bot/v2/hook/7eb29b80-9dec-4816-96c8-ecbf3d4aef9c',
 } as const;
 
 export type NavItem = {
