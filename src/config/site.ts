@@ -55,8 +55,13 @@ export const site = {
   /** 例如：冀ICP备XXXXXXXX号-1（留空则不在页脚展示） */
   icp: '',
 
-  /** 咨询表单接收地址（POST JSON）。留空时表单只做校验与预览，不会发送数据。 */
-  formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
+  /**
+   * 咨询表单接收地址（POST JSON）。
+   * 优先读取 PUBLIC_FORM_ENDPOINT（本地 .env 或 GitHub 仓库变量），
+   * 未配置时回落到默认收件端点，避免部署后表单静默退化为演示模式。
+   */
+  formEndpoint:
+    import.meta.env.PUBLIC_FORM_ENDPOINT || 'https://formsubmit.co/ajax/1053305444@qq.com',
 } as const;
 
 export type NavItem = {

@@ -339,6 +339,14 @@ const topics = [
           body: JSON.stringify(data),
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        // 部分转发服务（如 FormSubmit）未激活或拒收时仍返回 2xx，需要读响应体判断。
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const result = await response.json().catch(() => null);
+          if (result && (result.success === false || result.success === 'false')) {
+            throw new Error(result.message || 'endpoint rejected the submission');
+          }
+        }
         form.reset();
         setStatus('success', '咨询已提交', '已收到您的信息，我们会尽快与您联系。');
         status.focus({ preventScroll: true });
