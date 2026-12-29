@@ -39,22 +39,39 @@ pnpm preview   # 预览构建产物
 
 ## 部署到 GitHub Pages（已配置）
 
-仓库已内置 GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)，推送到 `main` 或手动触发后自动构建并部署到 GitHub Pages：
+仓库已内置 GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)，推送到 `main` 或手动触发后自动构建并部署到 GitHub Pages。
 
-**https://glenn5158.github.io/pomegranate-flower/**
+- GitHub Pages 默认地址：https://glenn5158.github.io/pomegranate-flower/
+- 自定义域名：**https://www.shanliye.cn/**（完成下方 DNS 与 Pages 设置后生效）
 
-首次启用：
+### 绑定 www.shanliye.cn
 
-1. 确认仓库为 **Public**（GitHub Free 的 Private 仓库不支持 Pages），或账户为 Pro/Team。
-2. 打开仓库 **Settings → Pages → Build and deployment**，将 **Source** 选为 **GitHub Actions**。工作流中的 `configure-pages` 也会尝试自动开启。
-3. 打开仓库 **Actions** 查看 `Deploy to GitHub Pages` 运行结果；完成后访问上面的地址。若工作流在 Pages 未开启时失败，完成第 2 步后在 Actions 中点击 **Re-run jobs** 即可。
+1. **先在 GitHub 绑定，再改网站解析。** 建议先按[官方说明](https://docs.github.com/zh/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)通过 TXT 记录验证 `shanliye.cn` 的所有权。然后打开[仓库 Settings → Pages](https://github.com/glenn5158/pomegranate-flower/settings/pages)，在 **Custom domain** 填入 `www.shanliye.cn`（不带协议或路径）并保存。这样可以降低域名被其他仓库占用的风险。
+
+2. **配置阿里云 DNS**。`www` 只需一条 CNAME，记录值不带仓库名。若希望 `shanliye.cn` 也能自动跳到 `www.shanliye.cn`，再添加下方四条 `@` 记录：
+
+   | 主机记录 | 类型 | 记录值 |
+   | --- | --- | --- |
+   | `www` | CNAME | `glenn5158.github.io` |
+   | `@` | A | `185.199.108.153` |
+   | `@` | A | `185.199.109.153` |
+   | `@` | A | `185.199.110.153` |
+   | `@` | A | `185.199.111.153` |
+
+   不要添加通配符 `*` 记录。DNS 校验通过且证书就绪后，在 Pages 勾选 **Enforce HTTPS**。详见 [GitHub Pages 自定义域名说明](https://docs.github.com/zh/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)。
+
+3. 保存域名后，在 [Actions → Deploy to GitHub Pages](https://github.com/glenn5158/pomegranate-flower/actions/workflows/deploy.yml) 点击 **Run workflow** 重新部署。若首次构建时 HTTPS 尚不可用，开启后再运行一次，确保 SEO 地址使用 HTTPS。工作流将 `actions/configure-pages` 的 `base_url` 传给 `PUBLIC_SITE_URL`，不需要手工维护地址变量：
+   - 绑定自定义域名后：地址为 `https://www.shanliye.cn` → Astro `base` 自动为 `/`；
+   - 未绑定前：地址为 `https://glenn5158.github.io/pomegranate-flower` → `base` 自动为 `/pomegranate-flower/`。
+
+   线上访问后应确认 canonical、`og:image`、sitemap、导航和所有静态资源均已切换为 `https://www.shanliye.cn/...`。
 
 说明：
 
-- `astro.config.mjs` 会根据 `PUBLIC_SITE_URL` 的路径自动设置 Astro `base`：工作流默认设置为 `https://glenn5158.github.io/pomegranate-flower`，因此站点部署在 `/pomegranate-flower/` 子路径，所有站内链接、CSS/JS、字体、二维码、favicon、canonical 和 sitemap 都会自动带前缀。本地未设置 `PUBLIC_SITE_URL` 时仍使用根路径 `/` 预览。
-- 工作流从仓库 **Settings → Secrets and variables → Actions → Variables** 读取可选的 `PUBLIC_FORM_ENDPOINT`；如需改用独立域名或覆盖站点地址，添加 `PUBLIC_SITE_URL` 变量即可（见下文）。
+- 工作流部署（GitHub Actions）时 GitHub 会从 **Settings → Pages** 读取自定义域名，不读取仓库里的 CNAME 文件，因此不需要手动创建 `public/CNAME`。
+- 工作流从仓库 **Settings → Secrets and variables → Actions → Variables** 读取可选的 `PUBLIC_FORM_ENDPOINT`（表单接口）；如果之前建过 `PUBLIC_SITE_URL` 变量，可删除，站点地址现在由 Pages 自动提供。
 - 已包含 `public/.nojekyll`，避免下划线开头的 `_astro` 资源被 Jekyll 忽略。
-- GitHub Pages 只能托管静态文件：在线表单仍然需要外部接口（或暂时保留为复制摘要模式）；中国大陆访问 `github.io` 的稳定性和速度可能一般，正式面向本地客户建议使用国内静态托管 + 已备案域名。
+- GitHub Pages 只能托管静态文件：在线表单仍然需要外部接口（或暂时保留为复制摘要模式）；中国大陆访问 `github.io` 的稳定性和速度可能一般，绑定自定义域名也不会改变 GitHub 的海外托管线路。正式面向本地客户仍建议使用国内静态托管 + 备案域名。
 
 ## 上线前必须完成的事项
 
@@ -107,7 +124,7 @@ icp: '',                               // 例如 冀ICP备XXXXXXXX号-1；留空
 
 构建时设置 `PUBLIC_SITE_URL`（站点完整公开地址），将自动：
 
-- 按地址中的路径设置部署前缀：`https://www.你的域名.cn` → 根路径 `/`；`https://user.github.io/repo` → 子路径 `/repo/`；
+- 按地址中的路径设置部署前缀：`https://www.shanliye.cn` → 根路径 `/`；`https://user.github.io/repo` → 子路径 `/repo/`；
 - 输出每页 `<link rel="canonical">` 与 `og:url`；
 - 生成 `dist/sitemap.xml`；
 - 向 `dist/robots.txt` 追加 `Sitemap:` 地址。
@@ -117,8 +134,9 @@ icp: '',                               // 例如 冀ICP备XXXXXXXX号-1；留空
 PowerShell 示例：
 
 ```powershell
-$env:PUBLIC_SITE_URL = 'https://www.你的域名.cn'
-$env:PUBLIC_FORM_ENDPOINT = 'https://api.你的域名.cn/consult'
+$env:PUBLIC_SITE_URL = 'https://www.shanliye.cn'
+# 可选：将示例地址替换为实际表单接口后再启用
+# $env:PUBLIC_FORM_ENDPOINT = 'https://api.example.com/consult'
 pnpm build
 ```
 

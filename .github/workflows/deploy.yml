@@ -36,17 +36,17 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Build
         run: pnpm build
         env:
-          # 默认部署到项目页 https://<owner>.github.io/pomegranate-flower/
-          # 如后续绑定独立域名，可在仓库 Settings → Secrets and variables → Actions → Variables
-          # 新增 PUBLIC_SITE_URL 覆盖；Astro 会根据其路径自动适配 base 前缀。
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://glenn5158.github.io/pomegranate-flower' }}
+          # 自动读取 GitHub Pages 当前配置的站点地址：
+          # 未绑定自定义域名时为 https://glenn5158.github.io/pomegranate-flower；
+          # 绑定 www.shanliye.cn 后会自动变为 https://www.shanliye.cn，
+          # Astro 会根据地址路径自动切换 base（子路径 / 根路径）。
+          PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
 
       - name: Upload Pages artifact
